@@ -1,0 +1,26 @@
+{
+  "candidate_dependencies": [],
+  "candidate_extra_claims": [
+    {
+      "id": "algo",
+      "kind": "proposition",
+      "title": "$\\epsilon$-CUT",
+      "file": "manuscript/tex/CUT.tex",
+      "start_line": 1,
+      "end_line": 31,
+      "adjacent_proof": false
+    }
+  ],
+  "unmatched_pages": [],
+  "source_order_to_review": [
+    "main.tex",
+    "Intro.tex",
+    "Setup.tex",
+    "Results.tex",
+    "CUT.tex",
+    "priorart.tex",
+    "Numerical.tex",
+    "Appendix.tex"
+  ],
+  "unvisited_tex": []
+}

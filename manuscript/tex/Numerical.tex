@@ -1,0 +1,83 @@
+\begin{figure*}
+    \centering
+    \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[scale=.35]{CUTunid5a2.png}
+    \caption{Performance curves for $d=5$.}
+    \label{fig::p5a2}
+    \end{subfigure}
+    \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[scale=.35]{CUTunid7a2.png}
+    \caption{Performance curves for $d=7$.}
+    \label{fig::p7a2}
+    \end{subfigure}
+    \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[scale=.35]{runtimes.png}
+    \caption{Log run-times on the various algorithms described in Section \ref{Sec::prioralgorithms}. Each curve is averaged over 100 runs.}
+    \label{fig:runtimes}
+    \end{subfigure}
+    \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[scale=.35]{CUTMSE.png}
+    \caption{Frobenius norm between estimated DAG and true DAG for $d=5$ when $a\in\{1,2\}$.}
+    \label{fig::MSE}
+    \end{subfigure}
+    \caption{Numerical results of the performance of various detectors. For all the cases, $\sigma^2=1$ and $n=10$ and the regularization constant $\lambda$ is varied for LASSO, NOTEARS, and DAGMA to control the error rates. The regularizer values used to generate the plots are given in the supplemental file: https://github.com/shaskajo/epsilonCUT. Performance curves are averaged over $1500$ iterations.}
+    \label{fig:numerical}
+    \vspace*{-0.2in}
+\end{figure*}
+We consider a numerical example to compare $\epsilon$-CUT to other popular algorithms that were summarized in Section \ref{Sec::prioralgorithms}. We examine some interesting phenomena and show the potential gains of $\epsilon$-CUT over the abovementioned algorithms.
+
+\subsection{Definition of Graph Prior}
+The number of DAGS grows super-exponentially in the number of vertices $d$ \cite{sprites_book_2017}, thus, generating all possible DAGS and uniform, random selection becomes computationally infeasible for increasing $d$. We use the following prior, $\pi_{\boldsymbol{A}}$ which is closely related to the priors used in \cite{HayekLower, NOTEARS}, and defined as follows:
+\begin{enumerate}
+    \item For a given number of vertices $d$, let $\boldsymbol{D}$ denote a $d\times d$ strictly lower triangular matrix. Then, the lower diagonal entries (support) are zeroed out randomly and independently. Then, for each remaining edge, the weight is selected uniformly at random from the set $[-5,-.5]\cup [.5, 5]$.
+    \item Randomly relabel the vertices of $\boldsymbol{D}$. This operation is motivated by the fact that for any DAG, there exists a relabelling of the vertices such that the corresponding adjacency matrix is strictly lower triangular \cite{sprites_book_2017}.
+\end{enumerate}
+
+
+\subsection{Results}
+Some numerical comparisons for a low number of samples ($n=10$) are given in Figure \ref{fig:numerical}. In Figure \ref{fig::p5a2} we compare the performance between $\epsilon-CUT$ and the previous state-of-the-art methods for $d=5$ vertices, and in Figure \ref{fig::p7a2} for $d=7$. In both cases, our algorithm is competitive with state-of-the-art methods (aside from the GLRT) in the low tolerance regime. In Figure \ref{fig::p5a2}, our method outperforms state-of-the-art methods by nearly $20\%$ in the low tolerance regime. While the GLRT significantly outperforms the other methods, it can be seen from Table \ref{tab:complexities} and Figure \ref{fig:runtimes} that the GLRT suffers from high computational complexity even for moderately sized graphs (this complexity is the reason that the GLRT is omitted from Figure \ref{fig::p7a2}, its complexity is too high). Moreover, in addition to $\epsilon-CUT$ offering competitive performance, we emphasize that, unlike LASSO, NOTEARS, and DAGMA, our method \textit{does not require hyperparameter tuning}, in addition to possessing \textit{finite-sample performance guarantees}.
+\par
+There is another interesting point to be made about the numerical results. First, from the definition of $\pi_{\boldsymbol{A}}$ and the description of the algorithms used, the edge error probabilities $P^+_{i,j}$ and $Q^-_{i,j}$ are the same for all pairs $(i,j)$. Hence, $\epsilon^+ = \sum_{i,j}w^+_{i,j}P^+_{i,j} = P^+_{1,2} \sum_{i,j}w^+_{i,j} = P^+_{1,2}$, and similarly for $\epsilon^-$. Hence, the curves figures \ref{fig::p5a2} and \ref{fig::p7a2} are also for the \textit{probability of error of individual edges with finite samples}. This is in contrast to most theoretical guarantees, which often deal with full graph recovery \cite{equivariance, NOTEARS,DAGMA}, or connected neighborhoods in the finite sample setting \cite{lasso}.
+
+\subsection{Runtime Comparisons}
+We compare the runtimes for the various algorithms in Figure \ref{fig:runtimes}. Surprisingly, $\epsilon-CUT$ is competitive with continuous optimization formulations (DAGMA and NOTEARS) even for moderately sized graphs. Of course, as the number of vertices increases, $\epsilon-CUT$ begins to fall behind DAGMA and NOTEARS. This is to be expected since $\epsilon-CUT$ requires an exhaustive search procedure for each pair of vertices to satisfy the false-positive constraint, leading to increased runtimes.
+We reiterate that $\epsilon-CUT$ does not require hyperparameter tuning to satisfy the false-positive constraint. %However, the runtime comparisons lead to an interesting potential direction for future work. Say for instance that instead of controlling the false positive rate for all edges, we wish to control the false positive rate for \textit{only a subset of edges}. Then, one could use a continuous optimization formulation to estimate the overall graph and use $\epsilon-CUT$ on the subset of edges whose false positive rate must be controlled. This allows one to reduce runtime by using continuous optimization formulations while keeping the finite-sample guarantees provided by $\epsilon-CUT$.}
+
+\subsection{Recovering Directions From Support}
+Throughout this paper, we have focused only on the support recovery of a directed acyclic graph as this is the most challenging part of the graph identification problem. Note that the maximum likelihood estimate of the underlying DAG structure without any sparsity constraints can be found by considering only complete DAGs, i.e., DAGs with the maximum number of edges (Proposition 3.2 in \cite{StriederDrtonconfidence}); thus one must consciously enforce sparsity. However, if one does not care to enforce sparsity during the maximum likelihood estimation, then the maximum likelihood estimate may be found efficiently \cite{Chen_2019_ordering,StriederDrtonconfidence}.  Thus, the maximum likelihood estimate can be used to estimate link direction and the associated weights.
+\par
+We first use $\epsilon-CUT$ to estimate the support $\hat{\boldsymbol{\chi}}$. Then, we then compute the \textit{unrestricted maximum likelihood estimate},
+%In particular, the guarantees provided by $\epsilon-CUT$ only apply to support recovery and not the directions of underlying edges. 
+
+%However, we argue that most of the difficulties surrounding estimating causal DAG structures stem from enforcing sparsity on the underlying graph structure. To see this, suppose we are only interested in finding the maximum likelihood estimate of the underlying DAG structure without any sparsity constraints. Then, one can show that the maximum likelihood estimate will always yield a fully connected directed graph, i.e., a DAG with the maximum number of edges (Proposition 3.2 in \cite{StriederDrtonconfidence}).
+
+%Hence, the problem of finding the maximum likelihood estimate reduces to finding the causal ordering, since finding the edge weights is a simple regression problem if one knows the ordering. 
+% Hence, our algorithm, designed specifically for support recovery, can be used together with maximum likelihood estimation to enforce sparsity on the 
+\begin{equation}
+    \min_{A \in \mathcal{M}} \frac{nd}{2}\log(2\pi\sigma^2) + \frac{1}{\sigma^2}\text{Trace}((\boldsymbol{I}-\boldsymbol{A})^\top (\boldsymbol{I}-\boldsymbol{A}\hat{\Sigma})
+\end{equation}
+where $\mathcal{M}$ is the set of all DAGs, and $\hat{\Sigma}$ is the empirical covariance matrix. Denoting the maximum likelihood estimate as $\hat{\boldsymbol{A}}_{ML}$, the final estimate is $\hat{\boldsymbol{A}} = \hat{\boldsymbol{A}}_{ML} \circ \hat{\boldsymbol{\chi}}$ which contains the edge weights and directions of the causal graph while inheriting
+the theoretical guarantees on the sparsity provided by $\epsilon-CUT$. In Fig. \ref{fig::MSE} we plot the Frobenius norm between the true matrix $\boldsymbol{A}$ and the estimated matrix $\hat{\boldsymbol{A}}$ obtained from the procedure described above. In addition, we compare the performance of this procedure with DAGMA and NOTEARS, both of which output a DAG (as opposed to only the support). Except in the regime for larger false alarm rates, $\epsilon$-cut yields superior performance over NOTEARS and DAGMA for full DAG recovery.  Thus,
+our method is competitive with both continuous optimization formulations, despite focusing only on support recovery. %Hence, it is relatively straightforward to extend $\epsilon-CUT$ from a pure support recovery algorithm to a complete and competitive causal discovery algorithm while maintaining theoretical support guarantees.}
+
+%\subsection{\textcolor{blue}{Relaxing the Equal Variance Assumption}}
+
+%\textcolor{blue}{The assumption of equal variances is not unreasonable in fields such as biology. In particular, \cite{equivariance} develops an ad-hoc method for testing whether the assumption of equal variances is valid for a specific dataset. This method is then used to argue that the assumption of equal variance in the dataset of \cite{dettling2003boosting} is justified for specific microarray data.}
+%\par
+%\textcolor{blue}{
+%It is also discussed in \cite{equivariance} that the assumption of equal variances can also be relaxed. Specifically, if the covariance matrix of the error terms is instead given as
+%\begin{equation}
+%    \begin{bmatrix}
+%    c_1\sigma^2 & 0 & \dots & 0 \\
+%    0 & c_2\sigma^2 & \dots & 0 \\ 
+%    \vdots & \vdots & \ddots & \vdots \\ 
+%    0 & 0 & \dots & c_d\sigma^2 \\ 
+%    \end{bmatrix}
+%\end{equation}
+%with \textit{known} constants $c_1,c_2,...,c_d$, then all theoretical results still hold. That is, the error terms do not have equal variances, but the variances are known to be proportional, removing the need for homogeneity among the
+%vertices. This is because for each node $i$, one can apply the transformation $X(i) \mapsto \frac{1}{c_i}X(i)$ which results in a system with equal error covariances.}
+

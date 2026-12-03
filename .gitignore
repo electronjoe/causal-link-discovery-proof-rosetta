@@ -1,0 +1,6 @@
+lean/.lake/
+dist/
+.proof-atlas-activity/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "title": "Causal Link Discovery with Unequal Edge Error Tolerance",
+  "authors": [
+    "Joni Shaska",
+    "Urbashi Mitra"
+  ],
+  "citation_details": "July 2025",
+  "edition": "arXiv:2507.21570v1",
+  "revision": "2507.21570v1",
+  "publication": "https://arxiv.org/abs/2507.21570v1",
+  "paper_overview": "This paper introduces Neyman–Pearson causal discovery, a framework for recovering the undirected edge support of a directed acyclic graph (DAG) by minimizing the aggregated false-negative edge rate subject to a user-specified false-positive rate tolerance $\\epsilon$. It derives the prior-dependent optimal likelihood-ratio edge detector (Theorem 1), finite-sample Rényi-divergence upper and converse bounds on its false-negative rate (Propositions 1 and 2), and $\\epsilon$-CUT, a hyperparameter-free residual-variance-difference algorithm for linear additive Gaussian structural equation models with finite-sample false-positive control (Lemmas 1–2 and Theorem 2).",
+  "folio": {
+    "short_title": "Causal Link Discovery",
+    "featured_claim": "optimalrule",
+    "blurb": "The Neyman–Pearson optimal edge detector minimizes the aggregated false-negative rate subject to a user-specified false-positive rate tolerance, using a single shared threshold and randomization parameter across all node pairs.",
+    "figure": {
+      "path": "manuscript/figures/fig2-optimal.png",
+      "alt": "False-negative rate versus false-positive rate curves comparing the optimal detector against GLRT, LASSO, and NOTEARS for d=4 nodes with n=10 observations and sigma^2=1.",
+      "caption": "Figure 2 (p. 3): Performance comparison showing the gap between the Neyman–Pearson optimal detector (Theorem 1) and state-of-the-art causal discovery methods on n = 10 observations.",
+      "page": 3
+    }
+  },
+  "proof_work": {
+    "mode": "paper",
+    "profile": "quick"
+  },
+  "witness_search": "skip",
+  "tex": [
+    {
+      "path": "manuscript/tex/main.tex",
+      "sha256": "65e80707e02d21497cff64a01653bbf1c5497afb86ddf3c3f2f6bd33a7c5f6ee"
+    },
+    {
+      "path": "manuscript/tex/Intro.tex",
+      "sha256": "2e5163b963080bf2ad4860c5157566ba053f917494c1667ba326f54d9081e928"
+    },
+    {
+      "path": "manuscript/tex/Setup.tex",
+      "sha256": "23a6557cc3b27f00e68e1e92219f03d06e7862c73eb12acced48d568f7155281"
+    },
+    {
+      "path": "manuscript/tex/Results.tex",
+      "sha256": "1186b8a1b1d9eadd9df3d6006a7af4118c7ab0e3b283a175098000611d6089b6"
+    },
+    {
+      "path": "manuscript/tex/CUT.tex",
+      "sha256": "affd9339626c656a8a7fca3bb4e06e9bca8f0372bf08a28f142d7338e5fe382c"
+    },
+    {
+      "path": "manuscript/tex/priorart.tex",
+      "sha256": "47860205025507e3d5afff3d33f20e7f32b964a46ded112650712b7a05f603c6"
+    },
+    {
+      "path": "manuscript/tex/Numerical.tex",
+      "sha256": "f0ed25d390018ebf9d75399ff9019730c9c208b0daae947d4b07df5d3f62164b"
+    },
+    {
+      "path": "manuscript/tex/Appendix.tex",
+      "sha256": "8f23d931e82e15df15ea0120793fee502f0072f930bb416352d5d814dd5729c2"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/paper.pdf",
+    "sha256": "6aea1855bb88a54adceca9ab7c8fd5b2356d6959d886e28db5dc188469ddf41a"
+  },
+  "source_archive": {
+    "path": "manuscript/submission.source",
+    "sha256": "842eb4af72068d5d710e5c41afd68cd8c0bb69672a873ad5ace42b634034de74"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "lemma",
+    "proposition",
+    "theorem"
+  ],
+  "claim_order": [
+    "optimalrule",
+    "upperbound",
+    "converse",
+    "chisquaredlemma",
+    "satisfyconstraint",
+    "RSSChi"
+  ],
+  "hosting": {
+    "decision": "github",
+    "repository": "https://github.com/electronjoe/causal_link_discovery_proof_atlas",
+    "visibility": "public",
+    "site": "https://electronjoe.github.io/causal_link_discovery_proof_atlas/",
+    "lean_ci": "enabled",
+    "lean_ci_level": "paranoid"
+  },
+  "reader": "reader.json",
+  "work": {
+    "optimalrule": {
+      "status": "closed",
+      "basis": "aligned",
+      "summary": "Existence of shared (gamma, eta) via supremum and left/right continuity of aggregated CDFs, plus Neyman-Pearson pointwise optimality inequality.",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/OptimalRule.lean",
+      "page": 3,
+      "statement_check": {
+        "audit": "evidence/stmt-optimalrule.json",
+        "package": "lean",
+        "expected": "Statements.OptimalRule"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.OptimalRule",
+        "declaration": "Proofs.optimalRule",
+        "expected": "Statements.OptimalRule",
+        "name": "optimalrule",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.OptimalRule",
+        "declaration": "Assembly.optimalrule",
+        "audit": "evidence/assembly-optimalrule.json",
+        "correspondence": "Assembled proof for optimalrule."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for optimalrule.",
+      "run_log": "evidence/assembly-optimalrule.log"
+    },
+    "upperbound": {
+      "status": "closed",
+      "basis": "paper",
+      "summary": "Pointwise Markov bound 1 - phi* <= (r/c)^lambda integrated against Q_{i,j} and rewritten via Renyi divergence for lambda in [0, 1).",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/UpperBound.lean",
+      "page": 4,
+      "statement_check": {
+        "audit": "evidence/stmt-upperbound.json",
+        "package": "lean",
+        "expected": "Statements.UpperBound"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.UpperBound",
+        "declaration": "Proofs.upperBound",
+        "expected": "Statements.UpperBound",
+        "name": "upperbound",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.UpperBound",
+        "declaration": "Assembly.upperbound",
+        "audit": "evidence/assembly-upperbound.json",
+        "correspondence": "Assembled proof for upperbound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for upperbound.",
+      "run_log": "evidence/assembly-upperbound.log"
+    },
+    "converse": {
+      "status": "closed",
+      "basis": "paper",
+      "summary": "Exponential tilting F_lambda, Chebyshev's inequality at sqrt(2 D''_lambda), pointwise lower bounds on P and Q on the typical set, and aggregation via sup' and fpr <= epsilon.",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/Converse.lean",
+      "page": 4,
+      "statement_check": {
+        "audit": "evidence/stmt-converse.json",
+        "package": "lean",
+        "expected": "Statements.Converse"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.Converse",
+        "declaration": "Proofs.converse",
+        "expected": "Statements.Converse",
+        "name": "converse",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.Converse",
+        "declaration": "Assembly.converse",
+        "audit": "evidence/assembly-converse.json",
+        "correspondence": "Assembled proof for converse."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for converse.",
+      "run_log": "evidence/assembly-converse.log"
+    },
+    "RSSChi": {
+      "status": "closed",
+      "basis": "aligned",
+      "summary": "Orthogonal projection Q = I - X(X^T X)^{-1} X^T, spectral decomposition with n - p unit eigenvalues, and rotational invariance of standard Gaussian via Mathlib's stdGaussian_eq_map_pi_orthonormalBasis.",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/RSSChi.lean",
+      "page": 13,
+      "statement_check": {
+        "audit": "evidence/stmt-RSSChi.json",
+        "package": "lean",
+        "expected": "Statements.RSSChi"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.RSSChi",
+        "declaration": "Proofs.rssChi",
+        "expected": "Statements.RSSChi",
+        "name": "RSSChi",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.RSSChi",
+        "declaration": "Assembly.RSSChi",
+        "audit": "evidence/assembly-RSSChi.json",
+        "correspondence": "Assembled proof for RSSChi."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for RSSChi.",
+      "run_log": "evidence/assembly-RSSChi.log"
+    },
+    "chisquaredlemma": {
+      "status": "closed",
+      "basis": "paper",
+      "summary": "DAG acyclicity ensures parent observations Z(i) are independent of exogenous noise W_i and X_i = Z(i) alpha_i + W_i, reducing directly to Lemma 2 (RSSChi).",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/ChiSquaredLemma.lean",
+      "page": 5,
+      "statement_check": {
+        "audit": "evidence/stmt-chisquaredlemma.json",
+        "package": "lean",
+        "expected": "Statements.ChiSquaredLemma"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ChiSquaredLemma",
+        "declaration": "Proofs.chiSquaredLemma",
+        "expected": "Statements.ChiSquaredLemma",
+        "name": "chisquaredlemma",
+        "assumes": [
+          "RSSChi"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ChiSquaredLemma",
+        "declaration": "Assembly.chisquaredlemma",
+        "audit": "evidence/assembly-chisquaredlemma.json",
+        "correspondence": "Assembled proof for chisquaredlemma."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for chisquaredlemma.",
+      "run_log": "evidence/assembly-chisquaredlemma.log"
+    },
+    "satisfyconstraint": {
+      "status": "closed",
+      "basis": "lean",
+      "summary": "Repaired proof: takes the event inclusion and union bound unconditionally under P_A (fixing the manuscript's descendant-conditioning bug), proves full column rank of Z(i) a.s. via multivariate polynomial zero sets, applies Lemma 1 separately to nodes i and j via Tonelli/Fubini, and averages over any DAG prior.",
+      "step": "Assembling and auditing separable Lean proof.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:38:18Z",
+      "lean": "lean/Proofs/SatisfyConstraint.lean",
+      "page": 5,
+      "statement_check": {
+        "audit": "evidence/stmt-satisfyconstraint.json",
+        "package": "lean",
+        "expected": "Statements.SatisfyConstraint"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.SatisfyConstraint",
+        "declaration": "Proofs.satisfyConstraint",
+        "expected": "Statements.SatisfyConstraint",
+        "name": "satisfyconstraint",
+        "assumes": [
+          "chisquaredlemma"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Claims"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.SatisfyConstraint",
+        "declaration": "Assembly.satisfyconstraint",
+        "audit": "evidence/assembly-satisfyconstraint.json",
+        "correspondence": "Assembled proof for satisfyconstraint."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+        "lean/Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+        "lean/Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+        "lean/Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+        "lean/Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+        "lean/Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+        "lean/Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+        "lean/Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+        "lean/Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+        "lean/Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+        "lean/Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+        "lean/Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+        "lean/Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+        "lean/lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+        "lean/lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for satisfyconstraint.",
+      "run_log": "evidence/assembly-satisfyconstraint.log"
+    }
+  }
+}

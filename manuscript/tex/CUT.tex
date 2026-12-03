@@ -1,0 +1,135 @@
+\begin{algorithm*}[t]
+\caption{$\epsilon$-CUT}\label{algo}
+Specify user false alarm tolerance $0<\epsilon\leq 1$ and the variance of the noise terms $\sigma^2$. Let $2^{\mathcal{V}}$ denote the power set of $\mathcal{V}$ (the vertex set). Let $\mathcal{B}$ denote the set of all unique pairs of edges, i.e., the set of all pairs $(i,j)$, such that $i\neq j$, $i,j\in\mathcal{V}$. The cumulative distribution function (cdf) of a chi-squared distribution with $l$ degrees of freedom is denoted by $F_l(x)$.
+
+For each $(i,j)\in\mathcal{B}$:
+    \begin{enumerate}
+        \item For each $\hat{\mathcal{Z}}(i)\in2^{\mathcal{V}}$ and $\hat{\mathcal{Z}}(j)\in2^{\mathcal{V}}$ with $j\notin \hat{\mathcal{Z}}(i)$ and $i\notin \hat{\mathcal{Z}}(j)$ (i.e., the potential parent sets of nodes $i$ and $j$):
+        \begin{enumerate}
+            \item Perform linear least squares regression for nodes $i$ and $j$ on $\hat{\mathcal{Z}}(i)$ and $\hat{\mathcal{Z}}(j)$, respectively, obtaining the vectors of coefficients $\hat{\alpha}$ and $\hat{\beta}$, i.e.,
+            \begin{equation*}
+                \hat{\alpha} = (\hat{\boldsymbol{Z}}(i)\hat{\boldsymbol{Z}}(i)^\top)^{-1}\hat{\boldsymbol{Z}}(i)^\top \boldsymbol{X}(i)
+            \end{equation*}
+            where $\hat{\boldsymbol{Z}}(i) = [\hat{Z}_1(i),\hat{Z}_2(i),...,\hat{Z}_n(i)]^\top$, $\hat{Z}_k(i) = [X_k(i_1), X_k(i_2),...,X_k(i_{|\hat{\mathcal{Z}}(i)|})]^\top$ for $i_l \in \hat{\mathcal{Z}}(i)$, $l=1,2,...,|\hat{\mathcal{Z}}(i)|$, and $\boldsymbol{X}(i) = [X_1(i),X_2(i),...,X_n(i)]^\top$. Similarly for $\hat{\beta}$.
+            \item Compute
+            \begin{align*}
+                \hat{\sigma}^2_i = \sum_{k=1}^n \big(X_k(i) - \hat{\alpha}^\top \hat{Z}_k(i)\big)^2, \quad
+                \hat{\sigma}^2_j = \sum_{k=1}^n \big(X_k(j) - \hat{\beta}^\top \hat{Z}_k(j)\big)^2,
+            \end{align*}
+            i.e., the residual sum of squares for vertices $i$ and $j$.
+            \item Define $ \tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} =  (\tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}- |q-p|\sigma^2)/(2\sigma^2)$ and compute $\tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}$ such that
+            \begin{align*}
+                &2-F_{n-p}(\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- p) + F_{n-p}(-\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- p)
+                \\
+                &\qquad \qquad \qquad -F_{n-q}(\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- q) + F_{n-q}(-\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- q)=\epsilon,\label{Fbound}
+            \end{align*}
+            where $p = |\hat{\mathcal{Z}}(i)|$ and $q=|\hat{\mathcal{Z}}(j)|$.
+            \item If $|\hat{\sigma}^2_i - \hat{\sigma}^2_j| \leq  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}$, declare $\hat{\chi}_{i,j}=0$.
+        \end{enumerate}
+        \item If all potential parent sets $\hat{\mathcal{Z}}(i)\in2^{\mathcal{V}}$ and $\hat{\mathcal{Z}}(j)\in2^{\mathcal{V}}$ have been tested without declaring $\hat{\chi}_{i,j}=0$, declare $\hat{\chi}_{i,j}=1$. 
+    \end{enumerate}
+\end{algorithm*}
+Because of the shortcomings mentioned above, we derive an alternative algorithm, the  \textit{ $\epsilon$-rate \underline{C}ausal discovery with \underline{U}nequal edge error \underline{T}olerance} ($\epsilon-CUT$) algorithm.Recall that detecting the absence or presence of an edge is equivalent to a binary hypothesis test (see \eqref{HypoTest0} and \eqref{HypoTest1}) for which we provide an alternative algorithm. This algorithm relies on the fact that children have higher variances than their parents, which we highlight through an illustrative example below. In addition, we provide time complexity analysis for $\epsilon-CUT$. %Hence, deriving an alternate detector that solves the hypothesis-testing problem yields a different algorithm. 
+\par
+%We first give the intuition of our detector, which is best explained through a simple example. 
+Via an example, we provide the intuition for our new detector.
+Assume we have the same two-vertex given by equation \eqref{TwoNodeSystem}, with the understanding that $a$ may be any non-zero real number (which may be either random or deterministic). If $\boldsymbol{A}=\boldsymbol{A}_0$, we have that for all $k$,
+\begin{align}
+    \mathbb{E}[X_k(1)^2] &= \mathbb{E}[W_k(1)^2] = \sigma^2, \\
+    \mathbb{E}[X_k(2)^2] &= \mathbb{E}[W_k(2)^2] = \sigma^2.
+\end{align}
+Alternatively, if $\boldsymbol{A}=\boldsymbol{A}_1$, we still have $\mathbb{E}[X_k(1)^2] = \sigma^2$, but
+\begin{equation}
+    \mathbb{E}[X_k(2)^2] = \mathbb{E}[\big(a X_k(1) + W_k(2)\big)^2] = (a^2 + 1)\sigma^2.
+\end{equation}
+Similarly, if $\boldsymbol{A}=\boldsymbol{A}_2$, then we have
+\begin{align}
+    \mathbb{E}[X_k(1)^2] = (a^2 + 1)\sigma^2, \qquad 
+    \mathbb{E}[X_k(2)^2] =  \sigma^2.
+\end{align}
+Hence, we can study the following equivalent hypothesis testing problem,
+\begin{align}
+    H_0: \mathbb{E}[X_k(1)^2] = \mathbb{E}[X_k(2)^2], \\
+    H_1: \mathbb{E}[X_k(1)^2] \neq \mathbb{E}[X_k(2)^2],
+\end{align}
+since, in the linear Gaussian setting, any solution to the above problem is also a solution to \eqref{HypoTest0}-\eqref{HypoTest1}.
+\par
+Our hypothesis test is given as follows. If $H_0$ is true, then the empirical estimates of the variances should be roughly equal with high probability. That is, for a properly specified threshold $\tau$, the event $|\hat{\sigma}^2_1 - \hat{\sigma}^2_2| \leq  \tau$,
+where
+\begin{equation}
+    \hat{\sigma}^2_1 = \sum_{k=1}^n X_k(1)^2, \quad \hat{\sigma}^2_2 = \sum_{k=1}^n X_k(2)^2,
+\end{equation}
+should occur with high probability. To extend the intuition to the case of more than two vertices, notice that if we condition on the parents of vertex $i$, $\hat{\sigma}^2_i$ is now given by
+\begin{align}
+    \hat{\sigma}^2_i &= \sum_{k=1}^n \big(X_k(i) - \alpha_i^\top Z_k(i)\big)^2, \label{estimate}
+\end{align}
+where $\alpha_i$ is the vector of non-zero edge weights in the $i$th row of $\boldsymbol{A}$.
+{Recall that tests based on the residual sum of squares has been previously considered\cite{residuals_latent,Zhang_Zhou_Guan_residuals}. However, these works test {\em independence} between residuals and only provide asymptotic guarantees. In contrast, our algorithm compares the difference between residuals to detect energy differences. Moreover, we can select the threshold $\tau$ to satisfy the false positive constraint in a \textit{finite-sample setting}}. The following lemma, whose proof is in Appendix \ref{ProofChiSquared}, enables the setting of the needed threshold to achieve our finite-sample constraints.
+\begin{lemma}\label{chisquaredlemma}
+For any $n$ and $i\in\mathcal{V}$ let $\mathcal{Z}(i)$ and $Z_k(i)$ be defined as in the top of Section \ref{Sec::problemformulation}. Define
+\begin{equation}
+    \hat{\sigma}^{*2}_i = \sum_{k=1}^n \big(X_k(i) - \hat{\alpha}_i^\top Z_k(i)\big)^2,
+\end{equation}
+where $\hat{\alpha}_i$ is the vector of coefficients resulting from performing least squares for vertex $i$ on $\{Z_k(i)\}_{k=1}^n$. Then, conditioned on $\{Z_k(i)\}_{k=1}^n$, $\hat{\sigma}^{*2}_i/\sigma^2$ follows a chi-squared distribution with $n-p$ degrees of freedom, where $p = |\mathcal{Z}(i)|$.
+\end{lemma}
+The complete algorithm for $\epsilon-CUT$ is given in Algorithm \ref{algo}. With Lemma \ref{chisquaredlemma}, we can prove the following result.
+\begin{theorem}\label{satisfyconstraint}
+Assume we have a LSEM, and that $\boldsymbol{A}\sim \pi_{\boldsymbol{A}}$. Then, for any number of samples $n$ and any given false positive tolerance $\epsilon$, the false positive rate of $\epsilon$-CUT, denoted by $\epsilon^+_1$, satisfies $\epsilon^+_1 \leq \epsilon$.
+\end{theorem}
+Some important notes regarding $\epsilon$-CUT and Theorem \ref{satisfyconstraint}.
+\begin{enumerate}
+
+    \item Theorem \ref{satisfyconstraint} is a finite-sample result. This differs from much of the current literature which focuses on asymptotic recoverability guarantees of causal discovery \cite{chickering2002learning,equivariance,StriederDrtonconfidence,causalmatrixcompletion,pearl2009causality}. Finite-sample results have appeared in the literature, with a notable result appearing in \cite{lasso} (Theorem 3). However, the result in \cite{lasso} deals with connected components instead of individual edges, which is our main objective.
+    \item The exact algorithm for $\epsilon-CUT$, outlined in Algorithm \ref{algo}, does not depend on the choice of prior $\pi_{\boldsymbol{A}}$. Hence, $\epsilon-CUT$ may be used in either a Bayesian or non-Bayesian setting.
+    \item The procedure outlined in Algorithm \ref{algo} requires finding a different threshold for each value of $p$ and $q$ given in Algorithm \ref{algo} c). While this is not computationally difficult it is possible to use only a single threshold in Algorithm \ref{algo} while maintaining the guarantee that the false positive rate is less than $\epsilon$. To see this, observe that for two chi-squared random variables with $p$ and $q$ degrees of freedom, respectively, where $p\leq q$ we have that for any $x\in\mathbb{R}$, $F_p(x) \geq F_q(x)$, where $F_p$ is the cdf of a chi-squared random variable with $p$ degrees of freedom. This tells us that the term in Algorithm \ref{algo} c) is upper-bounded by
+    \begin{equation}
+        \begin{aligned}
+2\big[1-F_n (\tau'+n) + F_{n-d+2}(-\tau' +n -d + 2)\big].
+        \end{aligned}
+    \end{equation}
+    where $\tau' = (\tau - (d-2)\sigma^2)/(2\sigma^2)$. Hence, using only a single threshold while maintaining the false positive constraint is possible.
+    \item As mentioned before, different solutions to the hypothesis-testing problem between $H_0$ and $H_1$, lead to different causal discovery algorithms. Another way to circumvent the computational challenges associated with the optimal detector $\hat{\boldsymbol{\chi}}^*$ is to use a generalized likelihood ratio test (GLRT). This is done in \cite{StriederDrtonconfidence} to obtain confidence intervals on the causal effect between two vertices, rather than directly declaring the presence or absence on an edge. Unfortunately, the main results in \cite{StriederDrtonconfidence} are asymptotic. Hence, $\epsilon$-CUT circumvents the computational issues associated with computing $\hat{\boldsymbol{\chi}}^*$ while providing finite-sample results.
+    \item Unlike several popular algorithms such as BIC \cite{equivariance}, LASSO \cite{lasso}, and NOTEARS \cite{NOTEARS}, $\epsilon$-CUT requires no hyper-parameter tuning. That is, in the algorithms mentioned, a sparsity constraint is added through a regularization term ($\ell_0$ in \cite{equivariance} and  $\ell_1$ in \cite{lasso,NOTEARS}). The constant $\lambda$ controls the sparsity of the resulting graph. Unfortunately, there is no current way to determine \textit{a priori} how the constant $\lambda$ affects the error rates, and if these rates satisfy the constraint in \eqref{NPCI}. Hence, one needs to experiment with different regularization constants. In contrast $\epsilon$-CUT, once $\epsilon$ is given, everything in $\epsilon$-CUT is completely specified.
+    \end{enumerate}
+    \vspace*{-0.1in}
+\begin{proof}[Proof Sketch of Theorem \ref{satisfyconstraint}]
+Since $\epsilon^+ = \sum_{i,j} w^+_{i,j}P_{i,j}^+$, it suffices to show that for all $i,j$, $P^+_{i,j} \leq \epsilon$. Note that
+\vspace*{-0.1in}
+\begin{equation}
+    \begin{aligned}
+P^+_{i,j} &= \int_{\boldsymbol{A}}\int_{\boldsymbol{X}^{\setminus i,j}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) 
+\\
+&\qquad \qquad \qquad \qquad \frac{\mathbbm{1}\{\boldsymbol{A}_{i,j}=0 \cap \boldsymbol{A}_{j,i}=0\}\pi_{\boldsymbol{A}}}{\mathbb{P}(\boldsymbol{\chi}_{i,j}=0)},
+    \end{aligned}
+\end{equation}
+where $\boldsymbol{X}^{\setminus i,j}$ denotes the set of all measurements except those from the $i$th and $j$th vertex. That is, $\boldsymbol{X}^{\setminus i,j} = \{X^{\setminus i, j}_k\}_{k=1}^n$ where $X^{\setminus i, j}_k = [X_k(1),...,X_k(i-1),X_k(i+1),...,X_k(j-1), X_k(j+1),...,X_k(d)]^\top$.
+Then, it suffices to show that for any $\boldsymbol{A}$ and $\boldsymbol{X}^{\setminus i,j}$ we have $\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \leq \epsilon$.
+This is done by first noticing that for $\hat{\sigma}^2_i$ and $\hat{\sigma}^2_j$ as defined in Algorithm \ref{algo},
+\begin{align}
+    &\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) 
+\end{align}
+\begin{align}
+    &= \mathbb{P}_{\boldsymbol{A}}\bigg(\bigcap_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}|\hat{\sigma}^2_i - \hat{\sigma}^2_j| >  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}|\boldsymbol{X}^{\setminus i,j}\bigg)\\
+    &\overset{(a)}{\leq} \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j| >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\big)\label{goalprob},
+\end{align}
+
+where $(a)$ holds since the event $|\hat{\sigma}^2_i - \hat{\sigma}^2_j| >  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}$ must hold for \textit{all potential parent sets} $\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)$, including the true parent sets $\mathcal{Z}(i),\mathcal{Z}(j)$, and so 
+\begin{equation}
+    \begin{aligned}
+        \bigg\{\bigcap_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}|\hat{\sigma}^2_i - \hat{\sigma}^2_j| >  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}\bigg\} 
+        \\
+        \subset \{|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j| >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)}\}.
+    \end{aligned}
+\end{equation}
+Using Lemma \ref{chisquaredlemma} together with a series of inequalities and algebraic manipulations, \eqref{goalprob} is upper bounded by the expression given in Algorithm \ref{algo} c), which completes the proof. The full proof is given in Appendix \ref{proof::eCUT}. 
+\end{proof}
+Notice that in the proof of Theorem \ref{satisfyconstraint} it is shown that for any $\boldsymbol{A}$ (with both $\boldsymbol{A}_{i,j}=0 $ and $\boldsymbol{A}_{j,i}=0$ and $\boldsymbol{X}^{\setminus i,j}$ we have $\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \leq \epsilon$. This then implies that
+\begin{align}
+    \mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1) &=\int_{\boldsymbol{X}^{\setminus i,j}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j})\mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) \\
+    &\leq \epsilon \int_{\boldsymbol{X}^{\setminus i,j}}\mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) = \epsilon.
+\end{align}
+Hence, if the true underlying graph does not have an edge between $i$ and $j$, the probability of a false positive does not exceed $\epsilon$. Observe that this is a non-Bayesian result, and so $\epsilon-CUT$ may be used in a Bayesian or non-Bayesian setting while preserving finite-sample results.
+
+
+    \subsection{Complexity Analysis}
+For each pair of vertices $i$ and $j$, we must conduct a threshold test between the residual sum of squares for potentially every pair of vertex subsets that do not contain $i$ or $j$. Since there are $4^{d-2}$ possible pairs of these subsets for each pair of vertices, we must compute at most $\frac{d(d-1)}{2}4^{d-2}$ linear regressions. The computational complexity for linear regression is $\mathcal{O}(d^2(n+d))$ (the details are in the supplemental file located at https://github.com/shaskajo/epsilonCUT). For each pair of subsets, we must also perform a threshold test on the difference between the residuals, which has complexity $\mathcal{O}(1)$. Hence, the overall complexity of $\epsilon$-CUT is $\mathcal{O}(d^3(d-1)4^{d-2}(n+d))$.

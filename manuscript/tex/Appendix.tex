@@ -1,0 +1,398 @@
+\appendix
+\subsection{Definitions}\label{AppenDefinitions}
+\begin{definition}
+    The \underline{R\'enyi divergence of order $\lambda$} between two probability measures $P$ and $Q$ is given as
+    \begin{equation}
+        D_{\lambda}(P||Q) \doteq \frac{1}{\lambda-1} \log \int_\mathcal{X} \Big( \frac{dP}{dQ} \Big)^{\lambda}dQ,
+    \end{equation}
+    where $\frac{dP}{dQ}$ is the Radon-Nikodym derivative of P with respect to Q. 
+\end{definition}
+\begin{definition}
+    For any two probability measures $P$ and $Q$, let
+    \begin{align}
+        &D_{\lambda}'(P||Q) \doteq \int_\mathcal{X} F_{\lambda}(x;P,Q) \log \frac{dP}{dQ}, \\
+         &D_{\lambda}''(P||Q) \doteq \int_\mathcal{X} F_{\lambda}(x;P,Q) \bigg(\log \frac{dP}{dQ} \bigg)^2 -\Big( D'_{\lambda}(P||Q) \Big)^2,
+       \\
+&\mbox{where}    \;\;\;      F_\lambda(x;P,Q)  \doteq \frac{f(x)^\lambda g(x)^{1-\lambda}}{\int_{\mathcal{X}} f(x)^\lambda g(x)^{1-\lambda} d\mu}, \; \; \;  \mbox{for} \;\;\lambda\in[0,1].
+    \end{align}
+\end{definition}
+\subsection{Proof of Proposition \ref{upperbound}}\label{ProofofUpper}
+\begin{proof}
+for any $i,j$, we have
+\begin{align}
+    Q^-_{i,j} &\leq Q_{i,j}\Big(\frac{dP_{i,j}}{dQ_{i,j}} \geq \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\Big) \\
+    &= \int_{\mathcal{X}} \mathbbm{1} \Big\{ \frac{dP_{i,j}}{dQ_{i,j}} \geq \frac{w_{i,j}^-}{w_{i,j}^+}\gamma \Big\} dQ_{i,j}
+    \\
+    &\overset{(a)}{\leq}  \int_{\mathcal{X}} \Big( \frac{w_{i,j}^+}{w_{i,j}^1} \frac{1}{\gamma}\frac{dP_{i,j}}{dQ_{i,j}} \Big)^\lambda dQ_{i,j}
+    \\
+    &= \Big(\frac{w_{i,j}^+}{w_{i,j}^+}\Big)^\lambda\frac{1}{\gamma^\lambda} \int_{\mathcal{X}} \Big( \frac{dP_{i,j}}{dQ_{i,j}} \Big)^{\lambda} dQ_{i,j},
+\end{align}
+where $(a)$ holds since $\mathbbm{1}\{a\geq\gamma\}\leq \Big(\frac{a}{\gamma}\Big)^\lambda$ for any $a,\gamma,\lambda > 0$. Since, the above holds for any $\lambda>0$. Multiplying by $w^-_{i,j}$ yields
+\begin{equation}
+    w^-_{i,j}Q^-_{i,j}\leq (w^-_{i,j})^{1-\lambda} (w^+_{i,j})^{\lambda} \frac{1}{\gamma^{\lambda}} e^{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})}.
+\end{equation}
+Summing over $i,j$ completes the proof.
+\end{proof}
+\subsection{Proof of Proposition \ref{converse}}\label{ProofofConverse}
+\begin{proof}
+    It is relatively easy to show that for any pair $(i,j)$,
+    \begin{align}
+        Q_{i,j}(X_1,&..,X_n) = \exp\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})\\
+        & {-\lambda \log \frac{dP_{i,j}}{dQ_{i,j}} \}F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j})}, \\
+        P_{i,j}(X_1,&..,X_n) =  \exp\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})\\
+        & +(1-\lambda) \log \frac{dP_{i,j}}{dQ_{i,j}}\} F_{\lambda}(X_1,...,X_n;P_{i,j},Q_{i,j}).
+    \end{align}
+    Then, consider the following sets
+    \begin{align}
+    \begin{split}
+        \mathcal{X}_{i,j,\lambda} &= \bigg\{X_1,...,X_n : |\log \frac{dP_{i,j}}{dQ_{i,j}} - D'_{\lambda}(P_{i,j}||Q_{i,j})| \leq 
+        \\ & \qquad \qquad \qquad \qquad \sqrt{ 2D_{\lambda}''(P_{i,j}||Q_{i,j})} \bigg\}, 
+        \end{split}
+        \\
+        \mathcal{X}^0_{i,j} &= \bigg\{X_1,...,X_n : \hat{\boldsymbol{\chi}}_{i,j} = 0 \bigg\}, \\
+        \mathcal{X}^1_{i,j} &= \bigg\{X_1,...,X_n : \hat{\boldsymbol{\chi}}_{i,j} = 1 \bigg\}.
+    \end{align}
+    Hence, for any $X_1,...,X_n \in \mathcal{X}_{i,j,\lambda}$, we have that
+    \begin{align}
+    \begin{split}
+        &Q_{i,j}(X_1,..,X_n) \geq
+        \\
+        &\exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) -\lambda D'_{\lambda}(P_{i,j}||Q_{i,j}) 
+        \\
+        &\qquad  -\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})} \bigg\} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}),\label{lowerQ} 
+        \end{split}
+        \\
+        \begin{split}
+        &P_{i,j}(X_1,..,X_n) \geq 
+        \\
+        &\exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) +(1-\lambda)  D'_{\lambda}(P_{i,j}||Q_{i,j}) 
+        \\
+        & -(1-\lambda )\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}). \label{lowerP}
+        \end{split}
+    \end{align}
+    Notice that $D'_{\lambda}(P_{i,j}||Q_{i,j})$ is actually the mean of $\log \frac{dP_{i,j}}{dQ_{i,j}}$ with respect to the distribution $F_\lambda$, and $D''_{\lambda}(P_{i,j}||Q_{i,j})$ is its variance. Then, $\mathcal{X}_{i,j,\lambda}$ is the event that the log-likelihood ratio is within $\sqrt{2}$ standard deviations of its mean, and so from Chebychev's inequality,
+    \begin{equation}
+        \int_{\mathcal{X}_{i,j,\lambda}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}) \geq \frac{1}{2}.
+    \end{equation}
+    Then, from the union bound, we have that
+    \begin{equation}\label{chebybound}
+        \begin{aligned}
+            &\int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^0_{i,j}}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}) 
+            \\
+            & \qquad \qquad + \int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^1_{i,j}}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}) \geq \frac{1}{2}.
+        \end{aligned}
+    \end{equation}
+    From \eqref{lowerP}, we have that
+    \begin{align}
+    &\int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^1_{i,j}}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j})
+    \\
+    \begin{split}
+    &\leq \exp\bigg\{(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) -(1-\lambda)  D'_{\lambda}(P_{i,j}||Q_{i,j}) 
+    \\
+    & +(1-\lambda )\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\} \int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^1_{i,j}}} P_{i,j}(X_1,...,X_n)
+    \end{split}
+    \\
+    \begin{split}
+    &\leq \exp\bigg\{(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) -(1-\lambda)  D'_{\lambda}(P_{i,j}||Q_{i,j})
+    \\
+    & \qquad \qquad \qquad \qquad +(1-\lambda )\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\}  P^+_{i,j}
+    \end{split}
+    \end{align}
+    and so
+    \begin{equation}\label{lowerF}
+        \begin{aligned}
+            &\int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^0_{i,j}}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}) \geq \frac{1}{2} - 
+            \\
+            &\exp\bigg\{(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) -(1-\lambda)  D'_{\lambda}(P_{i,j}||Q_{i,j})
+            \\
+            &\qquad \qquad +(1-\lambda )\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\}P_{i,j}^+.
+        \end{aligned}
+    \end{equation}
+    Then, \eqref{lowerQ} gives
+    \begin{equation}
+        \begin{aligned}
+            &Q_{i,j}^- \geq  \exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})
+            \\
+            &\qquad \qquad -\lambda D'_{\lambda}(P_{i,j}||Q_{i,j})-\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})} \exp\bigg\}
+            \\&\qquad \qquad \qquad \int_{\mathcal{X}_{i,j,\lambda\cap \mathcal{X}^0_{i,j}}} F_\lambda(X_1,...,X_n;P_{i,j},Q_{i,j}),
+        \end{aligned}
+    \end{equation}
+    together with \eqref{lowerF} we have
+    \begin{equation}
+        \begin{aligned}
+             &Q_{i,j}^- \geq  \frac{1}{2}\exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})-\lambda D'_{\lambda}(P_{i,j}||Q_{i,j})
+             \\
+             & \qquad-\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})} \bigg\} - \exp\bigg\{-D'_{\lambda}(P_{i,j}||Q_{i,j})
+             \\
+             & \qquad \qquad \qquad \qquad +(1-2\lambda)\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\} P_{i,j}^+.
+        \end{aligned}
+    \end{equation}
+    Multiplying both sides by $w^-_{i,j}$ and summing over all $(i,j)$ pairs gives us
+    \begin{equation}
+        \begin{aligned}
+        &\sum_{i,j} w^-_{i,j}Q_{i,j}^- \geq \frac{1}{2}\sum_{i,j} w^-_{i,j}\exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})
+        \\
+        & -\lambda D'_{\lambda}(P_{i,j}||Q_{i,j})-\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})} \bigg\}  - \sum_{i,j} w^+_{i,j} \frac{w^-_{i,j}}{w^+_{i,j}}
+             \\
+             &\exp\bigg\{-D'_{\lambda}(P_{i,j}||Q_{i,j})+(1-2\lambda)\sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\} P_{i,j}^+,
+        \end{aligned}
+    \end{equation}
+    which yields 
+     \begin{equation}
+        \begin{aligned}
+        &\sum_{i,j} w^-_{i,j}Q_{i,j}^- \geq \frac{1}{2}\sum_{i,j} w^-_{i,j}\exp\bigg\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})
+        \\
+        & -\lambda D'_{\lambda}(P_{i,j}||Q_{i,j})-\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})} \bigg\}-  \max_{i,j}\bigg\{ \frac{w^-_{i,j}}{w^+_{i,j}}
+             \\
+             &\exp\bigg\{-D'_{\lambda}(P_{i,j}||Q_{i,j})+(1-2)\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\bigg\}\bigg\} 
+             \\
+             & \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad  \sum_{i,j} w^+_{i,j} P_{i,j}^+.
+        \end{aligned}
+    \end{equation}
+    Noticing that $\sum_{i,j} w^+_{i,j} P_{i,j}^+ = \epsilon^+ \leq \epsilon$ completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{optimalrule}.}\label{proof::optimal}
+We first present the proof of Theorem \ref{optimalrule}, which closely resembles that of the Neyman-Pearson Lemma (Proposition II.D.1 in \cite{poor2013introduction}). Nonetheless, we include it here for completeness.
+\begin{proof}
+We proceed first by showing existence. Let $\gamma \geq 0$ be the largest $\gamma$ such that
+\begin{equation}
+    \sum_{i,j} w^+_{i,j} P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} < \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg) \leq \epsilon.
+\end{equation}
+Then, if the inequality is strict, select $\eta$ to be
+\begin{equation}
+    \eta = \frac{\epsilon - \sum_{i,j} w^+_{i,j} P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} < \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)}{\sum_{i,j} w^+_{i,j} P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} = \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)}
+\end{equation}
+otherwise choose $\eta$ arbitrarily. Hence, we have that
+\begin{align}
+\begin{split}
+    \epsilon^+ &=  \sum_{i,j} w^+_{i,j}P_{i,j}^+ = \sum_{i,j} w^+_{i,j}\Bigg( P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} < \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)
+    \\
+    & \qquad \qquad \qquad \qquad \qquad + \eta P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} = \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)\Bigg)
+    \end{split}
+    \\
+    \begin{split}
+    &= \sum_{i,j} w_{i,j}^+ P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} < \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg) 
+    \\
+    &\qquad \qquad + \eta \sum_{i,j} w_{i,j}^+ P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} = \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg) = \epsilon.
+    \end{split}
+\end{align}
+We next show that threshold rules are optimal. We use the Lagrange multiplier $\lambda_0 > 0$ (if the optimal estimator is such that $\lambda_0=0$ then the constraint is inactive, and so the optimal estimator should always declare $\hat{\boldsymbol{\chi}}_{i,j}=1$) and seek to minimize $\epsilon^- + \lambda_0 \epsilon^+$. Then, we have
+\begin{align}
+\begin{split}
+    &\epsilon^- + \lambda_0 \epsilon^+ = \sum_{i,j} w^-_{i,j} \mathbb{P}(\hat{\boldsymbol{\chi}}_{i,j}=0|\boldsymbol{\chi}_{i,j}=1)
+    \\
+    & \qquad \qquad + \lambda_0 \sum_{i,j} w^+_{i,j} \mathbb{P}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{\chi}_{i,j}=0)
+    \end{split}
+    \\
+    \begin{split}
+    = &\sum_{i,j} \int_{X_1,...,X_n} w_{i,j}^-\mathbb{P}(\hat{\boldsymbol{\chi}}_{i,j}=0| X_1,...,X_n) Q_{i,j}(X_1,..,X_n)
+    \\
+    & \qquad \qquad +\lambda_0 w_{i,j}^+ \mathbb{P}(\hat{\boldsymbol{\chi}}_{i,j}=1| X_1,...,X_n) P_{i,j} (X_1,..,X_n).
+    \end{split}
+\end{align}
+Then, to minimize $\epsilon^- + \lambda_0 \epsilon^+$, the estimator $\hat{\boldsymbol{\chi}}$ should be such that $\hat{\boldsymbol{\chi}}_{i,j}=0$ if $w^+_{i,j}Q_{i,j} \leq \lambda_0 w_{i,j}^-P_{i,j}(X_1,...,X_n)$ and $\hat{\boldsymbol{\chi}}_{i,j}=1$ otherwise. Since threshold rules are optimal, it remains to be seen how to select the threshold $\gamma$. Observe that the probabilities
+$P_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} < \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)$ are increasing in $\gamma$ for all pairs $(i,j)$, and that the probabilities $Q_{i,j} \bigg( \frac{dP_{i,j}}{dQ_{i,j}} > \frac{w_{i,j}^-}{w_{i,j}^+}\gamma\bigg)$ are decreasing in $\gamma$. Hence, $\epsilon^+$ is increasing in $\gamma$, and $\epsilon^-$ is decreasing in $\gamma$. Then, to minimize $\epsilon^-$, $\gamma$ should be chosen to make $\epsilon^+$ as large as possible. 
+\end{proof}
+\subsection{Proof of Theorem \ref{satisfyconstraint}.} \label{proof::eCUT}
+\begin{proof}
+First, recall that $\epsilon^+ = \sum_{i,j} w^+_{i,j}P_{i,j}^+$, and so if it holds that for all $i,j$, $P^+_{i,j} \leq \epsilon$, we get $\epsilon^+ = \sum_{i,j} w^+_{i,j}P_{i,j}^+ \leq \epsilon \sum_{i,j} w^+_{i,j} = \epsilon$. Then, it suffices to show that for all $i,j$, $P^+_{i,j} \leq \epsilon$. We begin by writing
+\begin{equation}
+    \begin{aligned}
+&P^+_{i,j} = \int_{\boldsymbol{A}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{\chi}_{i,j}=0) \mathbb{P}(\boldsymbol{A}|\boldsymbol{\chi}_{i,j}=0) 
+\\
+&\overset{(a)}{=} \int_{\boldsymbol{A}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1) \mathbb{P}(\boldsymbol{A}|\boldsymbol{\chi}_{i,j}=0) 
+\\ &= \int_{\boldsymbol{A}}\int_{\boldsymbol{X}^{\setminus i,j}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) \mathbb{P}(\boldsymbol{A}|\boldsymbol{\chi}_{i,j}=0)
+    \end{aligned}
+\end{equation}
+where $\boldsymbol{X}^{\setminus i,j}$ denotes the set of all measurements except those from the $i$th and $j$th vertex. That is, $\boldsymbol{X}^{\setminus i,j} = \{X^{\setminus i, j}_k\}_{k=1}^n$ where $X^{\setminus i, j}_k = [X_k(1),...,X_k(i-1),X_k(i+1),...,X_k(j-1), X_k(j+1),...,X_k(d)]^\top$. $(a)$ holds since $\boldsymbol{\chi}_{i,j}$ is a deterministic function of $\boldsymbol{A}$ which gives us
+\begin{align}
+    &\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{\chi}_{i,j}=0) = \frac{\mathbb{P}(\hat{\boldsymbol{\chi}}_{i,j}=1, \boldsymbol{\chi}_{i,j}=0,\boldsymbol{A})}{\mathbb{P}(\boldsymbol{A},\boldsymbol{\chi}_{i,j}=0)}
+    \\
+    &= \frac{\mathbb{P}(\boldsymbol{\chi}_{i,j}=0| \hat{\boldsymbol{\chi}}_{i,j}=1, \boldsymbol{A})\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1)\pi_{\boldsymbol{A}}}{\mathbb{P}(\boldsymbol{\chi}_{i,j}=0|\boldsymbol{A})\pi_{\boldsymbol{A}}}
+    \\
+     &= \frac{\mathbb{P}(\boldsymbol{\chi}_{i,j}=0| \boldsymbol{A})\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1)\pi_{\boldsymbol{A}}}{\mathbb{P}(\boldsymbol{\chi}_{i,j}=0|\boldsymbol{A})\pi_{\boldsymbol{A}}}
+     = \mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1).
+\end{align}
+Now, if we can say that for any $\boldsymbol{A}$ and $\boldsymbol{X}^{\setminus i,j}$ we have $\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \leq \epsilon$,
+then the proof is complete since that would give us 
+\begin{equation}
+    \begin{aligned}
+\int_{\boldsymbol{A}}\int_{\boldsymbol{X}^{\setminus i,j}}\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) \mathbb{P}(\boldsymbol{A}|\boldsymbol{\chi}_{i,j}=0)
+    \\
+    \leq \epsilon \int_{\boldsymbol{A}}\int_{\boldsymbol{X}^{\setminus i,j}} \mathbb{P}_{\boldsymbol{A}}(\boldsymbol{X}^{\setminus i,j}) \mathbb{P}(\boldsymbol{A}|\boldsymbol{\chi}_{i,j}=0) = \epsilon.
+    \end{aligned}
+\end{equation}
+
+We focus on the event $\hat{\boldsymbol{\chi}}_{i,j}=1$. 
+Notice that our algorithm only declares an edge between the vertices $i$ and $j$ if for \textit{all} sets of potential parents, which we denote as $\hat{\mathcal{Z}}(i)$ and $\hat{\mathcal{Z}}(j)$, respectively, we have that $|\hat{\sigma}^{2}_i - \hat{\sigma}^{2}_j| >  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}$,
+where
+\begin{align}
+    \hat{\sigma}^{2}_i &= \sum_{k=1}^n \big(X_k(i) - \hat{\alpha}^\top \hat{Z}_k(i)\big)^2, \\
+    \hat{\sigma}^{2}_j &=\sum_{k=1}^n \big(X_k(j) - \hat{\beta}^\top \hat{Z}_k(j)\big)^2,
+\end{align}
+and the vectors $\hat{Z}_k(i)$ and $\hat{Z}_k(i)$ contain the $k$th measurements of the vertices in $\hat{\mathcal{Z}}(i)$ and $\hat{\mathcal{Z}}(j)$, respectively. The vectors $\hat{\alpha}$ and $\hat{\beta}$ are the resulting coefficient vectors obtained by performing least squares of vertices $i$ and $j$ on the potential parent sets $\hat{\mathcal{Z}}(i)$ and $\hat{\mathcal{Z}}(j)$, respectively. $\tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}$ is chosen so that
+\begin{equation}
+    \begin{aligned}
+2&-F_{n-p}(\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- p) 
++ F_{n-p}(-\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- p)
+    \\
+    & -F_{n-q}(\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- q) 
+    + F_{n-q}(-\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} + n- q)
+    \\
+    &=\epsilon,
+    \end{aligned}
+\end{equation}
+where $\tau'_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)} = (\tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}- |q-p|\sigma^2)/2\sigma^2$, $p = |\hat{\mathcal{Z}}(i)|$ and $q=|\hat{\mathcal{Z}}|(j)$ and $F_l$ is the cdf of the chi-squared distributions with $l$-degrees of freedom.
+
+Then, we have that
+\begin{align}
+    &\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) 
+    \\&= \mathbb{P}_{\boldsymbol{A}}\bigg(\bigcap_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}|\hat{\sigma}^{2}_i - \hat{\sigma}^{2}_j| >  \tau_{\hat{\mathcal{Z}}(i),\hat{\mathcal{Z}}(j)}|\boldsymbol{X}^{\setminus i,j}\bigg)
+    \\
+    &\leq \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j| >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\big) 
+    \\
+    \begin{split}
+        &\overset{(a)}{=} \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j - (n-p)\sigma^2 + (n-q)\sigma^2 + (q-p)\sigma^2| 
+        \\
+        &\qquad \qquad \qquad \qquad \qquad \qquad  \qquad \qquad  >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\big)
+    \end{split}
+    \\
+    \begin{split}
+        &\overset{(b)}{\leq} \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - (n-p)\sigma^2| + |\hat{\sigma}^{*2}_j - (n-q)\sigma^2|
+        \\
+        &\qquad \qquad \qquad \qquad \qquad + |(q-p)\sigma^2| >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\big)
+    \end{split}
+    \\
+    \begin{split}
+        &= \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - (n-p)\sigma^2| + |\hat{\sigma}^{*2}_j - (n-q)\sigma^2| 
+        \\ &\qquad \qquad \qquad \qquad \qquad >  \tau_{\mathcal{Z}(i),\mathcal{Z}(j)} - |q-p|\sigma^2|\boldsymbol{X}^{\setminus i,j}\big)
+    \end{split}
+    \\
+    \begin{split}
+        &\overset{(c)}{\leq} \mathbb{P}_{\boldsymbol{A}}\big(|\hat{\sigma}^{*2}_i - (n-p)\sigma^2|>  \frac{\tau_{\mathcal{Z}(i),\mathcal{Z}(j)} - |q-p|\sigma^2}{2}
+        \\
+        & \qquad \bigcup |\hat{\sigma}^{*2}_j - (n-q)\sigma^2| >  \frac{\tau_{\mathcal{Z}(i),\mathcal{Z}(j)} - |q-p|\sigma^2}{2}|\boldsymbol{X}^{\setminus i,j}\big)
+    \end{split}
+    \\
+    \begin{split}
+        &\overset{(d)}{\leq} \mathbb{P}_{\boldsymbol{A}}\Big(\Big|\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)\Big|>  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\Big)
+        \\
+        & + \mathbb{P}_{\boldsymbol{A}}\Big(\Big|\frac{\hat{\sigma}^{*2}_j}{\sigma^2} - (n-q)\Big| >  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}|\boldsymbol{X}^{\setminus i,j}\Big). \label{unionineq}
+    \end{split}
+\end{align}
+Where $(a)$ holds since 
+\begin{equation}
+    - (n-p)\sigma^2 + (n-q)\sigma^2 + (q-p)\sigma^2 = 0.
+\end{equation}
+$(b)$ holds since by the triangle inequality we have
+\begin{equation}
+    \begin{aligned}
+        &|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j - (n-p)\sigma^2 + (n-q)\sigma^2 + (q-p)\sigma^2| 
+        \\
+        &\leq |\hat{\sigma}^{*2}_i - (n-p)\sigma^2| + |\hat{\sigma}^{*2}_j - (n-q)\sigma^2| + |(q-p)\sigma^2|,
+    \end{aligned}
+\end{equation}
+and so if the left side is greater than $\tau_{\mathcal{Z}(i),\mathcal{Z}(j)}$, this implies that right side is as well. Hence,
+\begin{equation}
+    \begin{aligned}
+    &\bigg\{\tau_{\mathcal{Z}(i),\mathcal{Z}(j)} < 
+    \\
+        &|\hat{\sigma}^{*2}_i - \hat{\sigma}^{*2}_j - (n-p)\sigma^2 + (n-q)\sigma^2 + (q-p)\sigma^2| \bigg\}
+        \\
+        &  \subseteq \bigg\{\tau_{\mathcal{Z}(i),\mathcal{Z}(j)} < |\hat{\sigma}^{*2}_i - (n-p)\sigma^2| 
+        \\
+        & \qquad \qquad \qquad \qquad + |\hat{\sigma}^{*2}_j - (n-q)\sigma^2| + |(q-p)\sigma^2|\bigg\}.
+    \end{aligned}
+\end{equation}
+$(c)$ holds due to the following fact: for any real numbers $a$, $b$, and $c$, 
+\begin{equation}
+    a + b > c \implies a > \frac{c}{2} \text{ or } b > \frac{c}{2},
+\end{equation}
+and $(d)$ holds by the union bound and the definition $\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)} = (\tau_{\mathcal{Z}(i),\mathcal{Z}(j)}- |q-p|\sigma^2)/2\sigma^2$. For simplicity, we turn our attention to 
+\begin{equation}
+    \mathbb{P}_{\boldsymbol{A}}\Big(\Big|\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)\Big|>  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big). \label{boundoni}
+\end{equation}
+First, begin by noticing \eqref{boundoni} can be written as
+\begin{equation}
+    \begin{aligned}
+        & \mathbb{P}_{\boldsymbol{A}}\Big(\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)>  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}
+        \\
+        & \qquad \qquad \bigcup \frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)<  -\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big),
+    \end{aligned}
+\end{equation}
+which is further upper bounded by
+\begin{equation}
+    \begin{aligned}
+        & \mathbb{P}_{\boldsymbol{A}}\Big(\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)>  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big)
+        \\
+        &+ \mathbb{P}_{\boldsymbol{A}}\Big(\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)<  -\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big).
+    \end{aligned}
+\end{equation}
+We turn our attention to the first-term
+\begin{equation}
+    \mathbb{P}_{\boldsymbol{A}}\Big(\frac{\hat{\sigma}^{*2}_i}{\sigma^2} - (n-p)>  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big).\label{finalprob}
+\end{equation}
+From Lemma \ref{RSSChi}, $\frac{\hat{\sigma}^{*2}_i}{\sigma^2}$ follows a chi-squared distribution with $n-p$ degrees of freedom conditioned on $\boldsymbol{X}^{\setminus i,j}$. We have that \eqref{finalprob} is equal to
+\begin{equation}
+    1-F_{n-p}(\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)} + n- p),
+\end{equation}
+where $F_{n-p}$ is the cumulative distribution function (cdf) of a chi-squared distribution with $n-p$ degrees of freedom. Following a similar argument, we also get that
+\begin{equation}
+     \begin{aligned}
+&\mathbb{P}_{\boldsymbol{A}}\Big(\frac{\hat{\sigma}^{*2}_i}{\sigma^2} < - \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}+ n-p\Big|\boldsymbol{X}^{\setminus i,j}\Big) 
+\\
+&= F_{n-p}(-\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)} + n- p).
+     \end{aligned}
+\end{equation}
+Following the same argument, we have that
+\begin{equation}
+    \begin{aligned}
+        &\mathbb{P}_{\boldsymbol{A}}\Big(\Big|\frac{\hat{\sigma}^{*2}_j}{\sigma^2} - (n-q)\Big| >  \tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}\Big|\boldsymbol{X}^{\setminus i,j}\Big)
+        \\
+        &\leq 1-F_{n-q}(\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)} + n- q) 
+        \\ &\qquad \qquad + F_{n-q}(-\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)} + n- q).
+    \end{aligned}
+\end{equation}
+Hence, from \eqref{unionineq} we have
+\begin{equation}
+    \begin{aligned}
+&\mathbb{P}_{\boldsymbol{A}}(\hat{\boldsymbol{\chi}}_{i,j}=1|\boldsymbol{X}^{\setminus i,j}) \leq
+ 2-F_{n-q}(\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}+n- q) 
+\\
+&- F_{n-p}(\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}+n- p) + F_{n-q}(-\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}+n- q)
+    \\
+    & \qquad \qquad \qquad \qquad \qquad \qquad + F_{n-p}(-\tau'_{\mathcal{Z}(i),\mathcal{Z}(j)}+n- p). \label{finalineq}
+    \end{aligned}
+\end{equation}
+From the definition of $\tau_{\mathcal{Z}(i),\mathcal{Z}(j)}$, the right-hand side of \eqref{finalineq} is equal to $\epsilon$, which completes the proof.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{chisquaredlemma}}\label{ProofChiSquared}
+For notational simplicity and readability, we restate the lemma with simplified notation.
+\begin{lemma}\label{RSSChi}
+    Let $\{X_k\}_{k=1}^n$ be a \textbf{fixed} dataset of $p$-dimensional vectors. Let $\boldsymbol{X}$ be the matrix constructed by taking the $k$th row as $X_k^\top$. Let $y_k$ be defined as 
+    \begin{equation*}
+        y_k = X_k^\top \alpha + w_k,
+    \end{equation*}
+    where $\alpha$ is a vector of coefficients and $w_k$ is zero mean Gaussian noise with variance $\sigma^2$. Furthermore, let $\hat{\alpha} = (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top Y$, i.e., the ordinary least squares estimate of $\alpha$, where $Y = [y_1, y_2, ..., y_n]^\top$. Then,
+    \begin{equation*}
+        \frac{1}{\sigma^2}\sum_{k=1}^n (y_k - X_k\hat{\alpha})^2,
+    \end{equation*}
+    follows a chi-squared distribution with $n-p$ degrees of freedom.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{RSSChi}]
+    We begin by defining the vector of residuals as
+    \begin{align}
+        \hat{W} = Y -\boldsymbol{X} \hat{\alpha}  
+        = \boldsymbol{Q}Y = \boldsymbol{Q}( \boldsymbol{X}\alpha + W),
+    \end{align}
+    where $\boldsymbol{Q} = I-\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$ and $W = [w_1, w_2, ..., w_n]^\top$. Notice that $\boldsymbol{Q}\boldsymbol{X} = 0$, and that $\boldsymbol{Q}$ is a projection matrix. Hence, $\boldsymbol{Q}^2 = \boldsymbol{Q}$ which implies $\hat{W}$ is a Gaussian vector with zero mean and variance $\sigma^2 \boldsymbol{Q}$. Then, there exists some unitary matrix $\boldsymbol{U}$ that diagonalizes $\boldsymbol{Q}$  Moreover, notice that
+    \begin{align}
+        \text{Trace}(Q)  &\overset{(a)}{=} \text{Trace}(I-\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top) 
+         = n-p
+        %&\overset{(a)}{=} n - \text{Trace}((\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}) = n-p,
+    \end{align}
+    where $(a)$ holds since the trace is invariant to cyclic shifts. Then, if we define $\hat{W}' = \hat{W}^\top \boldsymbol{U}$, we see that $\hat{W}'$ is a Gaussian vector with zero mean and covariance $\sigma^2\boldsymbol{U}^\top \boldsymbol{Q}^\top \boldsymbol{Q} \boldsymbol{U}$ which from the previous calculations is equal to $\sigma^2\boldsymbol{U}^\top \boldsymbol{Q} \boldsymbol{U} = \sigma^2 \Lambda$,  where $\Lambda$ is the diagonal matrix of the eigenvalues of $\boldsymbol{Q}$, which can only be 0 or 1 due to $\boldsymbol{Q}$ being a projection matrix. Then, we have that $p$ of the entries of $\hat{W}'$ are equal to zero, and so $\|\hat{W}'\|_2^2/\sigma^2$ is the sum of the squares $n-p$ independent Gaussian random variables each with mean zero and variance one, which is exactly a chi-squared distribution with $n-p$ degrees of freedom. Finally, notice that $\|\hat{W} \|_2^2 = \|\boldsymbol{U}^\top\hat{W} \| = \|\hat{W}'\|_2^2$.
+\end{proof}

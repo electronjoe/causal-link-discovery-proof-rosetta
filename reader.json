@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "optimalrule": {
+      "reference": "Theorem 1",
+      "page": 3,
+      "headline": true,
+      "summary": "Under a prior on the causal DAG, the detector that minimizes the aggregated false-negative rate subject to an aggregated false-positive rate tolerance $\\epsilon$ is a randomized per-edge likelihood-ratio test using a single threshold $\\gamma$ and randomization parameter $\\eta$ shared across all node pairs, weighted by the prior edge-absence/presence weights $w^-_{i,j}/w^+_{i,j}$.",
+      "sketch": "Write the aggregated error rates as weighted sums $\\epsilon^+ = \\sum_{i,j} w^+_{i,j} P^+_{i,j}$ and $\\epsilon^- = \\sum_{i,j} w^-_{i,j} Q^-_{i,j}$ over all vertex pairs. Choosing $\\gamma$ as the supremum threshold whose strict-inequality false-positive rate stays at most $\\epsilon$ and randomizing on the equality boundary matches $\\epsilon^+ = \\epsilon$ exactly (note: the manuscript flips $\\eta$ vs. $1-\\eta$ between the theorem and appendix and leaves $\\eta$ arbitrary at boundary equality). For any feasible detector $\\phi$ with $\\epsilon^+(\\phi) \\le \\epsilon$, pointwise comparison of $(\\phi^*_{i,j} - \\phi_{i,j})(\\gamma w^-_{i,j} - w^+_{i,j} \\frac{dP_{i,j}}{dQ_{i,j}}) \\ge 0$ integrated against $Q_{i,j}$ and summed over $(i,j)$ yields $\\gamma(\\epsilon^-(\\phi) - \\epsilon^-(\\phi^*)) \\ge \\epsilon^+(\\phi^*) - \\epsilon^+(\\phi) \\ge 0$, establishing optimality.",
+      "proof_location": "Appendix C (Proof of Theorem 1)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "155-196"
+      }
+    },
+    "upperbound": {
+      "reference": "Proposition 1",
+      "page": 4,
+      "headline": true,
+      "summary": "The false-negative rate of the optimal likelihood-ratio detector from Theorem 1 is upper-bounded by a weighted sum of Rényi-divergence exponentials $\\sum_{i,j} (w^-_{i,j})^{1-\\lambda} (w^+_{i,j})^\\lambda \\gamma^{-\\lambda} e^{-(1-\\lambda) D_\\lambda(P_{i,j}\\|Q_{i,j})}$ for order $\\lambda$.",
+      "sketch": "For each edge $(i,j)$, the optimal detector $\\hat{\\boldsymbol{\\chi}}^*$ only declares $0$ when the likelihood ratio satisfies $\\frac{dP_{i,j}}{dQ_{i,j}} \\ge \\frac{w^-_{i,j}}{w^+_{i,j}} \\gamma$. Applying the Markov-style bound $\\mathbbm{1}\\{r \\ge c\\} \\le (r/c)^\\lambda$ for $\\lambda \\in [0,1)$ and integrating with respect to $Q_{i,j}$ bounds $Q^-_{i,j}$ by $(w^+_{i,j}/w^-_{i,j})^\\lambda \\gamma^{-\\lambda} \\int (dP_{i,j}/dQ_{i,j})^\\lambda dQ_{i,j}$. Recognizing the integral as $e^{-(1-\\lambda) D_\\lambda(P_{i,j}\\|Q_{i,j})}$, multiplying by $w^-_{i,j}$, and summing over all pairs $(i,j)$ yields the bound (note: $D_\\lambda$ as defined in Appendix A has a $0/0$ singularity at $\\lambda = 1$).",
+      "proof_location": "Appendix B (Proof of Proposition 1)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "19-35"
+      }
+    },
+    "converse": {
+      "reference": "Proposition 2",
+      "page": 4,
+      "headline": true,
+      "summary": "Every detector whose aggregated false-positive rate is at most $\\epsilon$ suffers an aggregated false-negative rate bounded below by a finite-sample expression depending on the Rényi divergence $D_\\lambda$ and the mean $D'_\\lambda$ and variance $D''_\\lambda$ of the log-likelihood ratio under the $\\lambda$-tilted measure $F_\\lambda$.",
+      "sketch": "For each pair $(i,j)$ and tilting parameter $\\lambda \\in [0,1)$, rewrite $Q_{i,j}$ and $P_{i,j}$ in terms of the exponentially tilted probability measure $F_\\lambda$ and the log-likelihood ratio $\\log(dP_{i,j}/dQ_{i,j})$, whose $F_\\lambda$-mean is $D'_\\lambda$ and $F_\\lambda$-variance is $D''_\\lambda$. By Chebyshev's inequality, the event $\\mathcal{X}_{i,j,\\lambda}$ that the log-likelihood ratio lies within $\\sqrt{2 D''_\\lambda}$ of $D'_\\lambda$ has $F_\\lambda$-mass at least $1/2$. On $\\mathcal{X}_{i,j,\\lambda}$, lower-bounding $P_{i,j}$ and $Q_{i,j}$ in terms of $F_\\lambda$ links $Q^-_{i,j}$ to $P^+_{i,j}$; multiplying by $w^-_{i,j}$, pulling out the maximum ratio across $(i,j)$, and applying $\\sum_{i,j} w^+_{i,j} P^+_{i,j} = \\epsilon^+ \\le \\epsilon$ gives the converse.",
+      "proof_location": "Appendix C (Proof of Proposition 2)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "36-153"
+      }
+    },
+    "chisquaredlemma": {
+      "reference": "Lemma 1",
+      "page": 5,
+      "headline": false,
+      "summary": "In a linear Gaussian structural equation model, regressing vertex $i$ on its true parent set $\\mathcal{Z}(i)$ of size $p$ produces a residual sum of squares $\\hat{\\sigma}^{*2}_i$ such that, conditioned on the parent observations, $\\hat{\\sigma}^{*2}_i / \\sigma^2$ follows a $\\chi^2_{n-p}$ distribution (assuming $n > p$ and full column rank of the parent design matrix).",
+      "sketch": "In a DAG linear structural equation model, vertex $i$ satisfies $X_k(i) = \\alpha_i^\\top Z_k(i) + W_k(i)$ where the additive noise $W_k(i) \\sim \\mathcal{N}(0, \\sigma^2)$ is i.i.d. across samples and independent of the parent observations $\\{Z_k(i)\\}_{k=1}^n$ because no parent of $i$ can be a descendant of $i$. Conditioning on a full-column-rank realization of the parent matrix $\\boldsymbol{Z}(i) \\in \\mathbb{R}^{n \\times p}$ (with $n \\ge p$) reduces the claim directly to the fixed-design OLS chi-squared result of Lemma 2.",
+      "proof_location": "Appendix E (Proof of Lemma 1 via Lemma 2)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "371-398"
+      }
+    },
+    "satisfyconstraint": {
+      "reference": "Theorem 2",
+      "page": 5,
+      "headline": true,
+      "summary": "Under a linear additive Gaussian structural equation model, the $\\epsilon$-CUT algorithm satisfies the finite-sample false-positive rate constraint $\\epsilon^+_1 \\le \\epsilon$ for any tolerance $\\epsilon \\in (0,1]$ (provided the sample size $n$ exceeds the parent-set sizes so OLS residuals and $\\chi^2$ degrees of freedom are well-defined).",
+      "sketch": "Since $\\epsilon^+ = \\sum_{i,j} w^+_{i,j} P^+_{i,j}$ is a convex combination of per-edge false-positive probabilities, it suffices to show $\\mathbb{P}_{\\boldsymbol{A}}(\\hat{\\chi}_{i,j} = 1) \\le \\epsilon$ for every fixed DAG $\\boldsymbol{A}$ with no edge between $i$ and $j$. Because $\\epsilon$-CUT declares an edge only if the residual-variance difference exceeds the threshold for all candidate parent pairs—including the true parents $(\\mathcal{Z}(i), \\mathcal{Z}(j))$—the triangle inequality and union bound split the probability into two single-node deviation terms $|\\hat{\\sigma}^{*2}_i/\\sigma^2 - (n-p)| > \\tau'$ and $|\\hat{\\sigma}^{*2}_j/\\sigma^2 - (n-q)| > \\tau'$. Note: the manuscript erroneously conditions on all other vertices $\\boldsymbol{X}^{\\setminus i,j}$ before invoking the $\\chi^2$ lemma, which fails when $i$ or $j$ has descendants; taking the union bound unconditionally first and then conditioning term $i$ on $\\mathcal{Z}(i)$ and term $j$ on $\\mathcal{Z}(j)$ via Lemma 1 repairs the proof and yields the $\\epsilon$-CUT threshold sum equal to $\\epsilon$.",
+      "proof_location": "Section IV (Proof Sketch) & Appendix D (Proof of Theorem 2)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "197-369"
+      }
+    },
+    "RSSChi": {
+      "reference": "Lemma 2",
+      "page": 13,
+      "headline": false,
+      "summary": "For a fixed $n \\times p$ full-column-rank design matrix $\\boldsymbol{X}$ and linear Gaussian observations $Y = \\boldsymbol{X}\\alpha + W$ with i.i.d. $W_k \\sim \\mathcal{N}(0, \\sigma^2)$, the scaled ordinary least-squares residual sum of squares $\\frac{1}{\\sigma^2} \\|Y - \\boldsymbol{X}\\hat{\\alpha}\\|_2^2$ follows a chi-squared distribution with $n - p$ degrees of freedom.",
+      "sketch": "Write the OLS residual vector as $\\hat{W} = Q Y = Q W$ where $Q = I_n - \\boldsymbol{X}(\\boldsymbol{X}^\\top \\boldsymbol{X})^{-1}\\boldsymbol{X}^\\top$ is an orthogonal projection matrix ($Q^\\top = Q$, $Q^2 = Q$, $Q\\boldsymbol{X} = 0$) of trace $n - p$. By the spectral theorem, an orthogonal matrix $U$ diagonalizes $Q$ to $\\Lambda = U^\\top Q U$ with $n - p$ diagonal ones and $p$ zeros. Since the standard Gaussian vector $W/\\sigma \\sim \\mathcal{N}(0, I_n)$ is invariant under orthogonal rotations, $Z = U^\\top (W/\\sigma) \\sim \\mathcal{N}(0, I_n)$ and $\\|\\hat{W}\\|_2^2 / \\sigma^2 = \\sum_{\\lambda_k = 1} Z_k^2 \\sim \\chi^2_{n-p}$.",
+      "proof_location": "Appendix E (Proof of Lemma 2)",
+      "proof_source": {
+        "path": "manuscript/tex/Appendix.tex",
+        "lines": "385-398"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "upperbound",
+      "prerequisite": "optimalrule",
+      "reason": "Proposition 1 bounds the false-negative rate of the optimal threshold detector defined in Theorem 1 using its decision region dP/dQ >= (w^-/w^+) gamma."
+    },
+    {
+      "claim": "chisquaredlemma",
+      "prerequisite": "RSSChi",
+      "reason": "Appendix E proves Lemma 1 by restating it with a fixed design matrix as Lemma 2 (RSSChi) after conditioning on the parent observations Z(i)."
+    },
+    {
+      "claim": "satisfyconstraint",
+      "prerequisite": "chisquaredlemma",
+      "reason": "Theorem 2 applies Lemma 1 (cited via Lemma 2 in Appendix D) to bound the tail probabilities of the scaled residual sums of squares for vertices i and j."
+    }
+  ]
+}

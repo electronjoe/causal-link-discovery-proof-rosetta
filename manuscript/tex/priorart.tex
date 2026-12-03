@@ -1,0 +1,58 @@
+In Section \ref{Sec::numerical} we consider numerical examples to compare $\epsilon$-CUT to other popular algorithms such as NOTEARS \cite{NOTEARS}, DAGMA \cite{DAGMA}, LASSO neighborhood selection \cite{lasso}, and the generalized likelihood ratio test \cite{StriederDrtonconfidence}. Hence, we briefly summarize all prior algorithms used in the sequel. We also briefly discuss the computational complexity of LASSO and the generalized likelihood ratio test. We focus on these algorithms since they possess some form of finite-sample guarantee of recovering the underlying graph. Moreover, continuous optimization formulations, such as NOTEARS and DAGMA, suffer from a highly non-convex optimization space, and hence cannot guarantee convergence to global optima for finite samples, as well as making computational complexity analysis rather difficult and beyond the scope of this paper. However, we provide runtime results in Section \ref{Sec::numerical} for all algorithms used. Because of this, we also briefly mentioned how each method is implemented.
+\subsection{LASSO}
+For a given observed node $X_{k}(i)$, let $Y^i_k=[X_{k}(1), ...,X_{k}(i-1), X_{k}(i+1), ... , X_{k}(d)]^\top$ for $k=1,2,...,n$. Then, assuming a linear model for the observations, $\hat{X}_{k}(i) = A_i^\top Y_{i,k}$, where $A_i$ is a vector of coefficients, LASSO \cite{lasso} minimizes the following  sparsity penalized loss over the coefficients of $A_i$,
+    \begin{equation}
+        \frac{1}{2n} \sum_{k=1}^n \|X_{k}(i) - A_i^\top Y^i_k \|_2^2 + \lambda \|A_{i} \|_1,
+    \end{equation}
+    for each node $i$, where $\lambda$ is a regularizer term.
+    \par 
+    The complexity of LASSO neighborhood selection for a single vertex is $\mathcal{O}(nd\min\{n,d\})$ \cite{lasso}. Hence, the total complexity for LASSO is $\mathcal{O}(nd^2\min\{n,d\})$. We implement LASSO using the Python implementation provided in the sklearn library.
+\subsection{Generalized Likelihood Ratio Test (GLRT)}
+We consider a generalized likelihood ratio test (GLRT) for our hypothesis testing problem. \cite{StriederDrtonconfidence}. In \cite{StriederDrtonconfidence}, the GLRT is used to construct confidence intervals on the causal effect rather than detect the presence or absence of an edge. We modify the algorithm  in \cite{StriederDrtonconfidence} to address our problem. If we let $\mathcal{M}$ denote the set of all DAGS and $\mathcal{M}_{i,j}^0$ the set of all DAGS with no edge between vertices $i$ and $j$. Then, for given DAG $\mathcal{G}$ with weighted adjacency matrix $\boldsymbol{A}$, the likelihood function is given as
+    \begin{equation}\label{likelihood}
+        \ell (\mathcal{G}) = -\frac{np}{2}\log(2\pi\sigma^2) - \frac{n}{2\sigma^2}\text{Trace}\big((I-\boldsymbol{A})^\top(I-\boldsymbol{A})\hat{\Sigma} \big),
+    \end{equation}
+    where $\hat{\Sigma}$ is the empirical covariance matrix. Then, define the test statistic
+    \begin{equation}
+        \Lambda_{i,j} = 2(\sup_{\mathcal{G}\in\mathcal{M}} \ell (\mathcal{G}) - \sup_{\mathcal{G}\in\mathcal{M}_{i,j}^0} \ell (\mathcal{G})),
+    \end{equation}
+    which is compared against a threshold $\tau$. If $\Lambda_{i,j} > \tau$ then an edge is declared, otherwise declare $\hat{\boldsymbol{\chi}}_{i,j}=0$. The threshold $\tau$ is chosen so that $\Lambda_{i,j} > \tau$ occurs with probability $\epsilon$ when $\boldsymbol{\chi}_{i,j}=0$ \textit{asymptotically}. We note that reducing the computational complexity of the inherent exhaustive DAG search for ML/GLRT schemes remains an open problem.
+    %That is, as $n\to\infty$, the false positive rate for the test constructed in \cite{StriederDrtonconfidence} does not exceed $\epsilon$, and so is a valid solution for \eqref{NPCI}. Maximum likelihood estimates suffer from high computational complexity when estimating DAG structures since they often need to exhaustively search the space of all DAG structures, which grows super-exponentially in the number of vertices \cite{equivariance}. Because of these issues, an entire section in \cite{StriederDrtonconfidence} is dedicated to alleviating much of the computational burden of computing the GLRT.}
+    \par
+     To obtain the computational complexity of the GLRT, we use the procedure outlined in Section 5 of \cite{StriederDrtonconfidence}, with slight modifications to fit our problem (since our algorithm outputs a potential edge rather than a confidence interval), and can be found in the following GitHub repository: https://github.com/shaskajo/epsilonCUT/tree/main. The details of our implementation along with the full analysis of the computational complexity are given in the supplemental material: https://github.com/shaskajo/epsilonCUT. The computational complexity of the GLRT is $\mathcal{O}((1+d!)d^3(d-1)^2(n+d))$.
+\subsection{Continuous Optimization Formulations}
+A popular framework used in causal discovery is mapping the combinatorial optimization problem into a continuous one. Typically, a loss function is minimized subject to a constraint that ensures the outputted matrix corresponds to a DAG. Throughout this paper, we assume the loss function is the penalized squared loss,
+ \begin{equation}
+        \frac{1}{2n}\sum_{k=1}^n \|X_k - \boldsymbol{A}X_k \|_2^2 + \lambda \|\boldsymbol{A} \|_1,
+    \end{equation}
+    where $\lambda$ is a regularizer term, $\|X_k - \boldsymbol{A}X_k \|_2$ is the $l_2$ norm of the vector $X_k - \boldsymbol{A}X_k$ and $\|\boldsymbol{A} \|_1$ is the $l_1$ norm of the matrix $\boldsymbol{A}$. Then, the following algorithms differ only in what algebraic constraint is used to ensure $\boldsymbol{A}$ corresponds to a DAG.
+\begin{enumerate}
+    \item \textit{NOTEARS}: It is shown in \cite{NOTEARS} that a weighted adjacency matrix $\boldsymbol{A}$ represents a directed acyclic graph if and only if
+    \begin{equation}
+        \text{Trace}(e^{\boldsymbol{A}\circ \boldsymbol{A}}) = d,
+    \end{equation}
+    where $\circ$ denotes the Hadamard product (element-wise multiplication).  The elements of the continuous-valued estimate $\hat{\boldsymbol{A}}$ are thresholded to determine the inactive edges, note that this threshold is another hyperparamter to be tuned.
+     We use the implementation publicly provided in \cite{NOTEARS}.
+    \item DAGMA \cite{DAGMA} solves the continuous optimization problem subject to the constraint
+    \begin{equation}
+        -\log |s\boldsymbol{I}-\boldsymbol{A}\circ \boldsymbol{A}| + d\log s = 0, \label{DAGMAconstraint}
+    \end{equation}
+    where $s>0$ is a hyperparameter. Similarly to NOTEARS, \cite{DAGMA} shows that $\boldsymbol{A}$ is a DAG if and only if \eqref{DAGMAconstraint} holds for appropriately selected $s$. We use the implementation publicly provided in \cite{DAGMA}.
+\end{enumerate}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{ |p{2cm}||p{5cm}|  }
+ \hline
+ \multicolumn{2}{|c|}{Computational Complexities} \\
+ \hline
+ Algorithm& Complexity\\
+ \hline
+ LASSO   & $\mathcal{O}(d^2n\min\{n,d\})$  \\
+$\epsilon$-CUT&   $\mathcal{O}(d^3(d-1)4^{d-2}(n+d))$\\
+ GLRT& $\mathcal{O}((d!+1)d^3(d-1)^2(n+d))$ \\
+ \hline
+\end{tabular}
+    \caption{Computational complexities of LASSO, $\epsilon$-CUT, and the GLRT.}
+    \label{tab:complexities}
+\end{table}

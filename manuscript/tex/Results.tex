@@ -1,0 +1,121 @@
+Herein We derive the optimal detector for Problem \eqref{NPCI} which consists of a series of likelihood ratio tests between the distributions $P_{i,j}$ and $Q_{i,j}$ for each pair of vertices $i,j$. We derive upper and lower performance bounds for the optimal detector and thus the Neyman-Pearson causal discovery problem of \eqref{NPCI}; both bounds will described by the R\'enyi divergence.
+%Hence, we derive fundamental performance limits for the Neyman-Pearson causal discovery problem given in \eqref{NPCI}.}
+\par
+\begin{theorem}\label{optimalrule}
+Assume $\boldsymbol{A}\sim \pi_{\boldsymbol{A}}$. Let $U$ be a uniform random variable on $[0,1]$. Then, the optimal detector $\hat{\boldsymbol{\chi}}^*$ for Problem \ref{NPCI} under the prior $\pi_{\boldsymbol{A}}$ is given as follows, where the per edge detector is given by,
+\begin{equation}
+    \hat{\boldsymbol{\chi}}^*_{i,j} = 
+    \begin{cases}
+    0, & \frac{dP_{i,j}}{dQ_{i,j}} > \frac{w_{i,j}^-}{w_{i,j}^+}\gamma \\
+    0, & \frac{dP_{i,j}}{dQ_{i,j}} =  \frac{w_{i,j}^-}{w_{i,j}^+}\gamma \text{ and } U \leq \eta \\
+    1, & \frac{dP_{i,j}}{dQ_{i,j}} <  \frac{w_{i,j}^-}{w_{i,j}^+}\gamma \\
+    1, & \frac{dP_{i,j}}{dQ_{i,j}} =  \frac{w_{i,j}^-}{w_{i,j}^+}\gamma \text{ and } U > \eta
+    \end{cases}
+\end{equation}
+where $\gamma$ and $\eta\in[0,1]$ are chosen so that $\epsilon^+ = \epsilon$.
+\end{theorem}
+\begin{proof}
+The proof is given in Section Appendix \ref{proof::optimal}
+\end{proof}
+\begin{figure}
+    \centering
+    \includegraphics[scale=.35]{CUTOPT.png}
+    \caption{{Performance comparison showing the large gap between the optimal detector and several state-of-the-art methods on $n=10$ observations with $\sigma^2 = 1$.}}
+    \label{fig:optimal}
+\end{figure}
+Similar to the optimal detector in Neyman-Pearson hypothesis testing, the random variable $U$ controls our randomization to achieve the false negative rate exactly %\textcolor{blue}
+{\footnote{If the priors have different support for each hypothesis or the observations are discrete valued, randomization may be necessary per classical Neyman-Pearson hypothesis testing, \emph{e.g.}
+\cite{poor2013introduction,van2004detection}.}.} The proof of Theorem \ref{optimalrule} is similar to that of the classical Neyman-Pearson lemma (Proposition II.D.1 in \cite{poor2013introduction}) and is given in Appendix \ref{proof::optimal}. {In Figure \ref{fig:optimal}, we compare the performance of the optimal detector with various state-of-the-art methods on $n=10$ observations with $\sigma^2 =1$. A description of each method is provide in Section \ref{Sec::prioralgorithms}. For the graph prior $\pi_{\boldsymbol{A}}$, let $\mathcal{D}$ denote the set of all matrices with entries equal to either 0 or 1 corresponding to a directed acyclic graph with $d$ vertices. For Figure \ref{fig:optimal}, we uniformly, at random, select a matrix from $\mathcal{D}$. The uniform graph prior and optimal detector can be computed for small graph sizes, but become expensive to compute for larger graphs. Thus, in the sequel, Section \ref{Sec::prioralgorithms},  we provide an alternative algorithm with finite sample performance guarantees whose complexity has a more favorable scaling with graph size.  In addition,  a lower complexity graph prior as an approximation to the uniform prior is also considered.
+ Perhaps surprisingly, Figure \ref{fig:optimal} shows that the optimal detector strongly outperforms other methods, especially in the low false-positive regime. This gap suggests the need to develop improved finite-sample methods for low false-positive tolerance levels.
+\par An interesting observation is that the threshold $\gamma$ and the randomization $\eta$ \textit{do not depend on the edge being considered}. The effect of the edge in question is captured by the edge weights in the factor $\frac{w_{i,j}^-}{w_{i,j}^+}$ (which is completely determined by the prior $\pi_{\boldsymbol{A}}$). This feature simplifies design and analysis.
+ For example, the next proposition follows relatively easily due to the form of $\hat{\boldsymbol{\chi}}^*$.
+\begin{proposition}\label{upperbound}
+Assume $\boldsymbol{A}\sim \pi_{\boldsymbol{A}}$. For the detector $\hat{\boldsymbol{\chi}}^*$ given in Proposition \ref{optimalrule}, we have, for any $\lambda\in[0,1]$
+\begin{equation}
+    \epsilon^- \leq \sum_{i,j} (w^-_{i,j})^{1-\lambda} (w^+_{i,j})^{\lambda} \frac{1}{\gamma^{\lambda}} e^{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j})},
+\end{equation}
+where $D_{\lambda}(P_{i,j}||Q_{i,j})$ is the  the R\'enyi divergence of order $\lambda$ between the series of distributions $P_{i,j}$ and $Q_{i,j}$ which is defined in Appendix \ref{AppenDefinitions}. 
+\end{proposition}
+\begin{proof}
+    The proof is given in Appendix \ref{ProofofUpper}
+\end{proof}
+The next theorem is a converse bound for any detector $\hat{\boldsymbol{\chi}}$.
+\begin{proposition}\label{converse}
+    Assume $\boldsymbol{A}\sim \pi_{\boldsymbol{A}}$. For any detector $\hat{\boldsymbol{\chi}}$ that satisfies $\epsilon^+ \leq \epsilon$, we have that for any $\lambda\in[0,1]$.
+    \begin{equation}
+        \begin{aligned}\label{conversebound}
+        \epsilon^- &\geq \frac{1}{2} \sum_{i,j}w^-_{i,j}\exp\big\{-(1-\lambda)D_{\lambda}(P_{i,j}||Q_{i,j}) 
+        \\
+        -&\lambda D'_{\lambda}(P_{i,j}||Q_{i,j})-\lambda \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\big\} 
+        \\ 
+        & \qquad -\epsilon \max_{i,j}\bigg\{ \frac{w^-_{i,j}}{w^+_{i,j}}\exp\big\{-D'_{\lambda}(P_{i,j}||Q_{i,j}) 
+        \\
+        & \qquad +(1-2\lambda) \sqrt{2D_{\lambda}''(P_{i,j}||Q_{i,j})}\big\}\bigg\},
+        \end{aligned}
+    \end{equation}
+    where $D_{\lambda}'(P_{i,j}||Q_{i,j})$ and $D_{\lambda}''(P_{i,j}||Q_{i,j})$ are defined in Appendix \ref{AppenDefinitions}.
+\end{proposition}
+\begin{proof}
+    The proof is given in Appendix \ref{ProofofConverse}
+\end{proof}
+Propositions \ref{upperbound} and \ref{converse} show that the  R\'enyi divergence controls the false negative rate for a given tolerance $\epsilon$. There are some important notes about Theorem \ref{optimalrule} and Propositions \ref{upperbound} and \ref{converse}.
+\begin{enumerate}
+    \item The detector specified in Theorem 1 is optimal, but is prior, $\pi_{\boldsymbol{A}}$, dependent as the computations of  
+    $P_{i,j}$ and $Q_{i,j}$ do depend on $\pi_{\boldsymbol{A}}$.
+    \item Theorem 1 is general. The proof of Theorem 1 makes no assumptions on the specific model class, and hence holds for any general class of models, such as differentiable systems with additive noise, linear systems with non-Gaussian noise, \emph{etc.} This is \textit{not} to say that the detector given by Theorem 1 is necessarily \textit{easy to compute} for any system model, as some models are more computationally tractable (such as the linear Gaussian case) than others. The theorem does provide insight into how to control error rates for the general causal discovery problem (and hence any general class of model).
+    %Theorem \ref{optimalrule} and propositions \ref{upperbound} and \ref{converse} hold for \textit{any system model}, not just linear Gaussian systems described by \eqref{eq:linmodel}.
+    \item It is shown in \cite{ISITPaper} that the proposed bounds are tighter for small $n$ and small false positive tolerance than previously considered bounds for the same metrics, such as those presented in \cite{HayekLower}.
+    \item  As expected, the R\'enyi divergence provides tighter bounds in the finite sample regime than classical Chernoff bounds 
+    %for classical Neyman-Pearson hypothesis testing and 
+    and further provides an explicit dependence on $\epsilon$. As such, for appropriately selected $\lambda$, the bound given in \eqref{conversebound} reduces to an expression akin to classical bounds given in \cite{SGB}. 
+\end{enumerate}
+
+
+Unfortunately, although the form of the optimal detector $\hat{\boldsymbol{\chi}}^*$ is simple to express, in practice, it is often computationally intractable, even for small graphs and relatively simple priors.
+\par
+To see this, consider a system with two vertices, see Figure~\ref{fig:graphs}. We receive observation $\{X_k\}_1^n$ with $X_k = [X_{k}(1), X_{k}(2)]^\top$, $k=1,2,...,n$. As stated before, we assume an LSEM,
+\begin{equation}\label{TwoNodeSystem}
+    \begin{bmatrix}
+    X_{k}(1) \\
+    X_{k}(2)
+    \end{bmatrix}
+    =
+    \boldsymbol{A}\begin{bmatrix}
+    X_{k}(1) \\
+    X_{k}(2)
+    \end{bmatrix}
+    +
+    \begin{bmatrix}
+    W_{k}(1) \\
+    W_{k}(2)
+    \end{bmatrix},
+\end{equation}
+where the $[W_{k}(1), W_{k}(2)]^\top$ vectors are \textit{i.i.d.} Gaussian vectors with zero mean and covariance matrix $\sigma^2 I$. Since we restrict ourselves to directed acyclic graphs, the adjacency matrix $\boldsymbol{A}$ can only take one of three possible forms, which we denote as follows,
+\begin{equation}
+    \boldsymbol{A}_0 = 
+    \begin{bmatrix}
+        0 & 0 \\
+        0 & 0
+    \end{bmatrix},
+    \qquad 
+    \boldsymbol{A}_1(a) = 
+    \begin{bmatrix}
+        0 & 0 \\
+        a & 0
+    \end{bmatrix},
+    \qquad
+    \boldsymbol{A}_2(a) = 
+    \begin{bmatrix}
+        0 & a \\
+        0 & 0
+    \end{bmatrix},
+\end{equation}
+where $a\in\mathbb{R}\setminus\{0\}$. Assume that the prior $\pi_{\boldsymbol{A}}$ selects from the structures of $\boldsymbol{A}_0$, $\boldsymbol{A}_1(a)$, and $\boldsymbol{A}_2(a)$ uniformly at random, and that $a=1+\zeta$ where $\zeta$ is a standard exponential random variable. In order to implement $\hat{\boldsymbol{\chi}}^*$ we must first compute the conditional distributions $P_{1,2}$ and $Q_{1,2}$. To compute $P_{1,2}$, observe that if $\boldsymbol{\chi}_{1,2} = 0$, then $\boldsymbol{A}_0$ must be the true graph structure, and so $X_{k}(1)$ and $X_{k}(2)$ are simply \textit{i.i.d} Gaussian random variables with variance $\sigma^2$. To compute $Q_{1,2}$, notice that if  $\boldsymbol{\chi}_{1,2} = 1$, the true graph may correspond to either $\boldsymbol{A}_1$ or $\boldsymbol{A}_2$. In either case, $X_{1,k}$ and $X_{2,k}$ are zero-mean jointly Gaussian random variables with covariance matrix $\sigma^2 (I-\boldsymbol{A}_1(a))^{-1}(I-\boldsymbol{A}_1(a))^{-\top}$ under $\boldsymbol{A}_1(a)$, and $\sigma^2(I-\boldsymbol{A}_2(a))^{-1}(I-\boldsymbol{A}_2(a))^{-\top}$ under $\boldsymbol{A}_2(a)$. Then, we have that
+\begin{equation}
+   \begin{aligned}\label{eq:complicated_marginal}
+        &Q_{1,2}(X_k) =
+        \\
+        &\frac{1}{2}\int_1^\infty \sum_{i=1}^2\frac{e^{-\frac{1}{2\sigma^2}X_k^\top (I-\boldsymbol{A}_i(a))^{\top}(I-\boldsymbol{A}_i(a))X_k}}{2\pi |\sigma^2 (I-\boldsymbol{A}_i(a))^{-1}(I-\boldsymbol{A}_i(a))^{-\top}|} e^{-(a-1)}da.
+   \end{aligned}
+\end{equation}
+Moreover, observe that this is only for one observation, and that the joint distribution becomes more complex since the observations are \textit{not independent a priori} and are only independent conditioned on $\boldsymbol{A}$. That is, for the joint distribution, the terms in the sum of \eqref{eq:complicated_marginal} become products of Gaussian distributions. From this example, it is not difficult to see how computing the distributions $P_{i,j}$ and $Q_{i,j}$ can become computationally infeasible as the number of vertices increases, or as the graph prior $\pi_{\boldsymbol{A}}$ becomes more complex.
