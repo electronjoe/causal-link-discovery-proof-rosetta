@@ -1,7 +1,7 @@
 # Proof Atlas: Causal Link Discovery with Unequal Edge Error Tolerance
 
 [![Verify Lean claims (Paranoid CI)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/github-pages.yml/badge.svg)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/github-pages.yml)
+[![Publish Proof Atlas](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/pages.yml)
 
 Interactive Proof Atlas & Lean 4 formalization for:
 
