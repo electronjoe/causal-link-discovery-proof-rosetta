@@ -1,0 +1,430 @@
+{
+  "statement_only": true,
+  "contract": "StatementContract.lean",
+  "expected": "Statements.Converse",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+    "StatementContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+    "Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+    "Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+    "lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+    "lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 185,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.Converse' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 \u03b9 \u03a9 inst inst_1 prob \u03c6 \u03b5 lam,\\n  Nonempty \u03b9 \u2227\\n    Statements.IsDetector \u03c6 \u2227\\n      Statements.fpr prob \u03c6 \u2264 \u03b5 \u2227\\n        0 \u2264 lam \u2227\\n          lam < 1 \u2227\\n            (\u2200 (e : \u03b9) (x : \u03a9), 0 < prob.r e x) \u2227\\n              \u2200 (e : \u03b9),\\n                MeasureTheory.Integrable (fun x => Real.log (prob.r e x) ^ 2)\\n                  (Statements.tiltedMeasure (prob.Q e) (prob.r e) lam)\"}",
+  "statement": {
+    "expected": "Statements.Converse",
+    "sha256": "52e8ed1362f8237914bfab6b7b20f72937fab87de7ff60fb72ec31e11fa860cb",
+    "constants": [
+      {
+        "name": "Statements.Converse",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          37,
+          59
+        ],
+        "sha256": "f99149b52f9ac3bc67998563433c7a820c44fbc17e30629d3c0f108769336e87",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {\u03b9 \u03a9 : Type} [inst : Fintype \u03b9] [inst_1 : Nonempty \u03b9] [inst_2 : MeasurableSpace \u03a9]\n  (prob : Statements.EdgeTestProblem \u03b9 \u03a9) (\u03c6 : \u03b9 \u2192 \u03a9 \u2192 Real) (\u03b5 lam : Real),\n  Statements.IsDetector \u03c6 \u2192\n    LE.le (Statements.fpr prob \u03c6) \u03b5 \u2192\n      LE.le 0 lam \u2192\n        LT.lt lam 1 \u2192\n          (\u2200 (e : \u03b9) (x : \u03a9), LT.lt 0 (prob.r e x)) \u2192\n            (\u2200 (e : \u03b9),\n                MeasureTheory.Integrable (fun x => HPow.hPow (Real.log (prob.r e x)) 2)\n                  (Statements.tiltedMeasure (prob.Q e) (prob.r e) lam)) \u2192\n              GE.ge (Statements.fnr prob \u03c6)\n                (HSub.hSub\n                  (HMul.hMul (1 / 2)\n                    (Finset.univ.sum fun e =>\n                      HMul.hMul (prob.wMinus e)\n                        (Real.exp\n                          (HSub.hSub\n                            (HSub.hSub\n                              (HMul.hMul (Neg.neg (HSub.hSub 1 lam)) (Statements.renyiDiv (prob.Q e) (prob.r e) lam))\n                              (HMul.hMul lam (Statements.renyiD1 (prob.Q e) (prob.r e) lam)))\n                            (HMul.hMul lam (HMul.hMul 2 (Statements.renyiD2 (prob.Q e) (prob.r e) lam)).sqrt)))))\n                  (HMul.hMul \u03b5\n                    (Finset.univ.sup' \u22ef fun e =>\n                      HMul.hMul (HDiv.hDiv (prob.wMinus e) (prob.wPlus e))\n                        (Real.exp\n                          (HAdd.hAdd (Neg.neg (Statements.renyiD1 (prob.Q e) (prob.r e) lam))\n                            (HMul.hMul (HSub.hSub 1 (HMul.hMul 2 lam))\n                              (HMul.hMul 2 (Statements.renyiD2 (prob.Q e) (prob.r e) lam)).sqrt))))))"
+      },
+      {
+        "name": "Statements.Converse._proof_1",
+        "file": "Statements/Claims.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.EdgeTestProblem",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          8,
+          29
+        ],
+        "sha256": "5bdb29915e65c98720325e4a54f434f00aa101339378687a9b45546898176e2f",
+        "noncomputable": false,
+        "pp_no_notation": "(\u03b9 : Type) \u2192 [Fintype \u03b9] \u2192 (\u03a9 : Type) \u2192 [MeasurableSpace \u03a9] \u2192 Type"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.P",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "e89f9665bd0ec8e1aa75105a3506700bb31f7125f972111ef8d90933ab5c8b98",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 MeasureTheory.Measure \u03a9 := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.3"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.Q",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "a9faa390002cda23aa97cb4ee8d6ef855460593a209bafcb1841caf8f42ceefc",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 MeasureTheory.Measure \u03a9 := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.4"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.mk",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "8e578bd08228aacc3fa4d19b644f344dcc32b7fc6e14f93c12c3bcbebdb74ae0",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192\n      [inst_1 : MeasurableSpace \u03a9] \u2192\n        (wPlus wMinus : \u03b9 \u2192 Real) \u2192\n          (P Q : \u03b9 \u2192 MeasureTheory.Measure \u03a9) \u2192\n            (r : \u03b9 \u2192 \u03a9 \u2192 Real) \u2192\n              (\u2200 (e : \u03b9), LT.lt 0 (wPlus e)) \u2192\n                Eq (Finset.univ.sum fun e => wPlus e) 1 \u2192\n                  (\u2200 (e : \u03b9), LT.lt 0 (wMinus e)) \u2192\n                    Eq (Finset.univ.sum fun e => wMinus e) 1 \u2192\n                      (\u2200 (e : \u03b9), MeasureTheory.IsProbabilityMeasure (P e)) \u2192\n                        (\u2200 (e : \u03b9), MeasureTheory.IsProbabilityMeasure (Q e)) \u2192\n                          (\u2200 (e : \u03b9), Measurable (r e)) \u2192\n                            (\u2200 (e : \u03b9) (x : \u03a9), LE.le 0 (r e x)) \u2192\n                              (\u2200 (e : \u03b9), Eq (P e) ((Q e).withDensity fun x => ENNReal.ofReal (r e x))) \u2192\n                                Statements.EdgeTestProblem \u03b9 \u03a9"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.r",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "e1f965c03d9800b5861f9889382ab6b63167f99483a9d022e36583422a2b6f72",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 \u03a9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.5"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.wMinus",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "feeff3ed84a143bcf10557d3b20baffbcf1ffe8eed080fc4c1d3f90cb8d509ee",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192 [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.2"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.wPlus",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "4420f6e851814237d4f256e1f4adb916cda87b6f8cda7c77020ae3ef605d131a",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192 [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.1"
+      },
+      {
+        "name": "Statements.IsDetector",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          31,
+          33
+        ],
+        "sha256": "016ff978658dad771af7e3afc68e8ff07070fc2c34080003eec064e7cb675cde",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192 [MeasurableSpace \u03a9] \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Prop := fun {\u03b9 \u03a9} [MeasurableSpace \u03a9] \u03c6 =>\n  \u2200 (e : \u03b9), And (Measurable (\u03c6 e)) (\u2200 (x : \u03a9), And (LE.le 0 (\u03c6 e x)) (LE.le (\u03c6 e x) 1))"
+      },
+      {
+        "name": "Statements.fnr",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          40,
+          43
+        ],
+        "sha256": "6822dcd5de1ad8d4d0948254bd61d819c48af04ad9cb4637069b436b9af3cf4d",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Real := fun {\u03b9 \u03a9} [Fintype \u03b9] [MeasurableSpace \u03a9] prob \u03c6 =>\n  Finset.univ.sum fun e => HMul.hMul (prob.wMinus e) (MeasureTheory.integral (prob.Q e) fun x => HSub.hSub 1 (\u03c6 e x))"
+      },
+      {
+        "name": "Statements.fpr",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          35,
+          38
+        ],
+        "sha256": "f4563cdfa49b41858c50742f32aa85345be32bf2154bfd4c7bc1e79ab9fa7dd9",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Real := fun {\u03b9 \u03a9} [Fintype \u03b9] [MeasurableSpace \u03a9] prob \u03c6 =>\n  Finset.univ.sum fun e => HMul.hMul (prob.wPlus e) (MeasureTheory.integral (prob.P e) fun x => \u03c6 e x)"
+      },
+      {
+        "name": "Statements.renyiD1",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          69,
+          72
+        ],
+        "sha256": "cb330b48a9ce4e98eb2ab0a827ecf10114b9bec08c6e88574e0986cb16ee8011",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Real) \u2192 Real \u2192 Real := fun {\u03a9} [MeasurableSpace \u03a9] Q r lam => MeasureTheory.integral (Statements.tiltedMeasure Q r lam) fun x => Real.log (r x)"
+      },
+      {
+        "name": "Statements.renyiD2",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          74,
+          77
+        ],
+        "sha256": "7d587c5e073449812ccc8dc5fe5b65d0ee88da49b0199d774da55c7891916a98",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Real) \u2192 Real \u2192 Real := fun {\u03a9} [MeasurableSpace \u03a9] Q r lam =>\n  HSub.hSub (MeasureTheory.integral (Statements.tiltedMeasure Q r lam) fun x => HPow.hPow (Real.log (r x)) 2)\n    (HPow.hPow (Statements.renyiD1 Q r lam) 2)"
+      },
+      {
+        "name": "Statements.renyiDiv",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          59,
+          62
+        ],
+        "sha256": "e4a6c9c0b63b309ac31b93db51d106e720ea4638bdb203366296ee7d5681156f",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Real) \u2192 Real \u2192 Real := fun {\u03a9} [MeasurableSpace \u03a9] Q r lam =>\n  HMul.hMul (HDiv.hDiv 1 (HSub.hSub lam 1)) (Real.log (Statements.renyiIntegral Q r lam))"
+      },
+      {
+        "name": "Statements.renyiIntegral",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          54,
+          57
+        ],
+        "sha256": "e39da93861a0a4d0341ad3ca52913cd2e6279c69bd1fcc2da3e4219e8ffb190d",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Real) \u2192 Real \u2192 Real := fun {\u03a9} [MeasurableSpace \u03a9] Q r lam => MeasureTheory.integral Q fun x => HPow.hPow (r x) lam"
+      },
+      {
+        "name": "Statements.tiltedMeasure",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          64,
+          67
+        ],
+        "sha256": "3abf2b3b960bb01be7499690ddfd7c80d3a8ed477c117d1bfe03597a51bcc0c0",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Real) \u2192 Real \u2192 MeasureTheory.Measure \u03a9 := fun {\u03a9} [MeasurableSpace \u03a9] Q r lam =>\n  Q.withDensity fun x => ENNReal.ofReal (HDiv.hDiv (HPow.hPow (r x) lam) (Statements.renyiIntegral Q r lam))"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.Converse",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        37,
+        59
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.Converse",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        37,
+        59
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "Statements.Converse",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        37,
+        59
+      ],
+      "construct": "Real.sqrt"
+    },
+    {
+      "constant": "Statements.EdgeTestProblem.mk",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        10,
+        10
+      ],
+      "construct": "ENNReal.ofReal"
+    },
+    {
+      "constant": "Statements.fnr",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        40,
+        43
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.fpr",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        35,
+        38
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.renyiD1",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        69,
+        72
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.renyiD1",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        69,
+        72
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "Statements.renyiD2",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        74,
+        77
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.renyiD2",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        74,
+        77
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "Statements.renyiDiv",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        59,
+        62
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.renyiDiv",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        59,
+        62
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "Statements.renyiIntegral",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        54,
+        57
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.tiltedMeasure",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        64,
+        67
+      ],
+      "construct": "ENNReal.ofReal"
+    },
+    {
+      "constant": "Statements.tiltedMeasure",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        64,
+        67
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ],
+  "expected_witness_proposition": "\u2203 \u03b9 \u03a9 inst inst_1 prob \u03c6 \u03b5 lam,\n  Nonempty \u03b9 \u2227\n    Statements.IsDetector \u03c6 \u2227\n      Statements.fpr prob \u03c6 \u2264 \u03b5 \u2227\n        0 \u2264 lam \u2227\n          lam < 1 \u2227\n            (\u2200 (e : \u03b9) (x : \u03a9), 0 < prob.r e x) \u2227\n              \u2200 (e : \u03b9),\n                MeasureTheory.Integrable (fun x => Real.log (prob.r e x) ^ 2)\n                  (Statements.tiltedMeasure (prob.Q e) (prob.r e) lam)",
+  "reachable_local_defs": 17
+}
