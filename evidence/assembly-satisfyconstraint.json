@@ -1,0 +1,458 @@
+{
+  "declaration": "Assembly.satisfyconstraint",
+  "contract": "AssemblyContract.lean",
+  "expected": "Statements.SatisfyConstraint",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+    "AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+    "Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+    "Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+    "Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+    "Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+    "Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+    "Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+    "Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+    "Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+    "Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+    "Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+    "Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+    "Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+    "Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+    "lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+    "lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 1384,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.satisfyconstraint' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "routine": [
+    "Routine",
+    "Routine.LinearAlgebra",
+    "Routine.Measure"
+  ],
+  "used_local_theorems": [
+    "Assembly.RSSChi",
+    "Assembly.chisquaredlemma",
+    "Proofs.chiSquaredLemma",
+    "Proofs.dag_node_obs_eq_linear",
+    "Proofs.dag_parent_subMatrix_indep_noise",
+    "Proofs.rssChi",
+    "Proofs.satisfyConstraint",
+    "Routine.dag_diag_eq_zero",
+    "Routine.dag_one_sub_inv_apply_eq_zero_of_lt",
+    "Routine.dag_one_sub_inv_eq_geom",
+    "Routine.dag_one_sub_isUnit_det",
+    "Routine.dag_one_sub_mul_geom",
+    "Routine.dag_one_sub_mul_inv",
+    "Routine.dag_pow_eq_zero",
+    "Routine.dag_pow_support",
+    "Routine.mvPolynomial_eval_continuous",
+    "Routine.mvPolynomial_eval_eq_zero_measure_zero",
+    "Routine.mvPolynomial_eval_eq_zero_measure_zero._simp_1_3",
+    "Routine.mvPolynomial_eval_eq_zero_measure_zero._simp_1_4",
+    "Routine.residualProj_card_one_eigenvalues",
+    "Routine.residualProj_card_one_eigenvalues._simp_1_1",
+    "Routine.residualProj_card_one_eigenvalues._simp_1_2",
+    "Routine.residualProj_eigenvalue_zero_or_one",
+    "Routine.residualProj_idempotent",
+    "Routine.residualProj_isHermitian",
+    "Routine.residualProj_mul_X",
+    "Routine.residualProj_trace",
+    "Routine.residual_vec_eq_proj_mulVec",
+    "_private.Proofs.RSSChi.0.Proofs.iidGaussian_map_div_sigma",
+    "_private.Proofs.RSSChi.0.Proofs.stdGaussianPi_map_subcoords",
+    "_private.Proofs.RSSChi.0.Proofs.stdGaussianPi_map_subcoords._simp_1_1",
+    "_private.Proofs.RSSChi.0.Proofs.stdGaussianPi_map_subcoords._simp_1_2",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.dag_parent_full_rank_ae",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.dag_parent_full_rank_ae._simp_1_4",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.dag_parent_full_rank_ae._simp_1_5",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.dag_parent_full_rank_ae._simp_1_6",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.dag_parent_full_rank_ae._simp_1_7",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.flatten_iidGaussian_measurePreserving",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.flatten_iidGaussian_measurePreserving._simp_1_1",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.flatten_iidGaussian_measurePreserving._simp_1_2",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.gaussianReal_nullSingleton",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.iidGaussian_isProb",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoiseMeasure_isProb",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoise_split_measurePreserving",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoise_split_measurePreserving._simp_1_1",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoise_split_measurePreserving._simp_1_2",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoise_split_measurePreserving._simp_1_5",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.lsemNoise_split_measurePreserving._simp_1_6",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.unconditional_rss_chiSquared",
+    "_private.Proofs.SatisfyConstraint.0.Proofs.unconditional_rss_chiSquared._simp_1_4"
+  ],
+  "used_local_statements": [
+    "Statements.ChiSquaredLemma",
+    "Statements.IsDAG",
+    "Statements.RSSChi",
+    "Statements.ecutDeclaresEdge",
+    "Statements.ecutThresholdSpec"
+  ],
+  "reachable_local_defs": 21,
+  "reachable_local_theorems": 50,
+  "statement": {
+    "expected": "Statements.SatisfyConstraint",
+    "sha256": "769b0fc865df57b9dbc65a67b79920fdc1682615d588d9b14ab774ac375bd672",
+    "constants": [
+      {
+        "name": "Statements.IsDAG",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          106,
+          110
+        ],
+        "sha256": "335d4eab46d42a271e46c79998ff66e695e916304761a51982aa077d9f2cbfdc",
+        "noncomputable": false,
+        "pp_no_notation": "{d : Nat} \u2192 Matrix (Fin d) (Fin d) Real \u2192 Prop := fun {d} A => Exists fun \u03c0 => \u2200 (i j : Fin d), Ne (A i j) 0 \u2192 LT.lt \u2191(\u03c0 j) \u2191(\u03c0 i)"
+      },
+      {
+        "name": "Statements.SatisfyConstraint",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          90,
+          123
+        ],
+        "sha256": "fd08732c04efe573f0fd19930041a238aad35e36a6b594846fb5d7b896d5af1d",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {d n : Nat} (\u03c3 \u03b5 : Real) (\u03c4 : Nat \u2192 Nat \u2192 Real),\n  LT.lt 0 \u03c3 \u2192\n    LT.lt 0 \u03b5 \u2192\n      LE.le \u03b5 1 \u2192\n        Statements.ecutThresholdSpec n \u03c3 \u03b5 \u03c4 \u2192\n          And\n            (\u2200 (A : Matrix (Fin d) (Fin d) Real) (i j : Fin d),\n              Statements.IsDAG A \u2192\n                Ne i j \u2192\n                  Eq (A i j) 0 \u2192\n                    Eq (A j i) 0 \u2192\n                      LE.le (Statements.parents A i).card n \u2192\n                        LE.le (Statements.parents A j).card n \u2192\n                          LE.le\n                            ((Statements.lsemNoiseMeasure d n \u03c3)\n                                (Set.ofPred fun w => Statements.ecutDeclaresEdge \u03c4 (Statements.lsemObs A w) i j)).toReal\n                            \u03b5)\n            (\u2200 {\u0398 : Type} [inst : MeasurableSpace \u0398] (\u03c0 : MeasureTheory.Measure \u0398)\n              [MeasureTheory.IsProbabilityMeasure \u03c0] (A : \u0398 \u2192 Matrix (Fin d) (Fin d) Real),\n              (\u2200 (\u03b8 : \u0398), Statements.IsDAG (A \u03b8)) \u2192\n                (\u2200 (\u03b8 : \u0398) (v : Fin d), LE.le (Statements.parents (A \u03b8) v).card n) \u2192\n                  (\u2200 (i j : Fin d), MeasurableSet (Set.ofPred fun \u03b8 => And (Eq (A \u03b8 i j) 0) (Eq (A \u03b8 j i) 0))) \u2192\n                    (\u2200 (i j : Fin d),\n                        MeasureTheory.Integrable\n                          (fun \u03b8 =>\n                            ((Statements.lsemNoiseMeasure d n \u03c3)\n                                (Set.ofPred fun w =>\n                                  Statements.ecutDeclaresEdge \u03c4 (Statements.lsemObs (A \u03b8) w) i j)).toReal)\n                          (\u03c0.restrict (Set.ofPred fun \u03b8 => And (Eq (A \u03b8 i j) 0) (Eq (A \u03b8 j i) 0)))) \u2192\n                      have pairs := Finset.filter (fun p => Ne p.1 p.2) Finset.univ;\n                      have num :=\n                        pairs.sum fun p =>\n                          MeasureTheory.integral\n                            (\u03c0.restrict (Set.ofPred fun \u03b8 => And (Eq (A \u03b8 p.1 p.2) 0) (Eq (A \u03b8 p.2 p.1) 0))) fun \u03b8 =>\n                            ((Statements.lsemNoiseMeasure d n \u03c3)\n                                (Set.ofPred fun w =>\n                                  Statements.ecutDeclaresEdge \u03c4 (Statements.lsemObs (A \u03b8) w) p.1 p.2)).toReal;\n                      have den :=\n                        pairs.sum fun p =>\n                          (\u03c0 (Set.ofPred fun \u03b8 => And (Eq (A \u03b8 p.1 p.2) 0) (Eq (A \u03b8 p.2 p.1) 0))).toReal;\n                      LT.lt 0 den \u2192 LE.le (HDiv.hDiv num den) \u03b5)"
+      },
+      {
+        "name": "Statements.chiSquared",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          89,
+          92
+        ],
+        "sha256": "aa0e56f152bda5066824f2dc03501cd832c2b4c444d147b1f185b790ef3ac799",
+        "noncomputable": true,
+        "pp_no_notation": "Nat \u2192 MeasureTheory.Measure Real := fun k => MeasureTheory.Measure.map (fun z => Finset.univ.sum fun i => HPow.hPow (z i) 2) (Statements.stdGaussianPi k)"
+      },
+      {
+        "name": "Statements.chiSquaredCDF",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          94,
+          96
+        ],
+        "sha256": "6633557073319d01e283c7739715cd099921e1ef03608c17ebe9ab4200f8d745",
+        "noncomputable": true,
+        "pp_no_notation": "Nat \u2192 Real \u2192 Real := fun k x => ((Statements.chiSquared k) (Set.Iic x)).toReal"
+      },
+      {
+        "name": "Statements.ecutDeclaresEdge",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          149,
+          155
+        ],
+        "sha256": "0006aa237501c322957b98239a088e9181881865db2cf454586cb0ad38c0541d",
+        "noncomputable": true,
+        "pp_no_notation": "{d n : Nat} \u2192 (Nat \u2192 Nat \u2192 Real) \u2192 (Fin d \u2192 Fin n \u2192 Real) \u2192 Fin d \u2192 Fin d \u2192 Prop := fun {d n} \u03c4 X i j =>\n  \u2200 (Si Sj : Finset (Fin d)),\n    Not (Membership.mem Si i) \u2192\n      Not (Membership.mem Si j) \u2192\n        Not (Membership.mem Sj i) \u2192\n          Not (Membership.mem Sj j) \u2192\n            GT.gt\n              (abs\n                (HSub.hSub (Statements.olsRSS (Statements.subMatrix X Si) (X i))\n                  (Statements.olsRSS (Statements.subMatrix X Sj) (X j))))\n              (\u03c4 Si.card Sj.card)"
+      },
+      {
+        "name": "Statements.ecutThresholdSpec",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          140,
+          147
+        ],
+        "sha256": "2dd210822b5e9312e3db95731f47b780b1b008e1f7d1c18cb0792135cc58294d",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Real \u2192 Real \u2192 (Nat \u2192 Nat \u2192 Real) \u2192 Prop := fun n \u03c3 \u03b5 \u03c4 =>\n  \u2200 (p q : Nat),\n    LE.le p n \u2192\n      LE.le q n \u2192\n        have \u03c4' :=\n          HDiv.hDiv (HSub.hSub (\u03c4 p q) (HMul.hMul (abs (HSub.hSub \u2191q \u2191p)) (HPow.hPow \u03c3 2)))\n            (HMul.hMul 2 (HPow.hPow \u03c3 2));\n        Eq\n          (HAdd.hAdd\n            (HSub.hSub\n              (HAdd.hAdd (HSub.hSub 2 (Statements.chiSquaredCDF (HSub.hSub n p) (HAdd.hAdd \u03c4' \u2191(HSub.hSub n p))))\n                (Statements.chiSquaredCDF (HSub.hSub n p) (HAdd.hAdd (Neg.neg \u03c4') \u2191(HSub.hSub n p))))\n              (Statements.chiSquaredCDF (HSub.hSub n q) (HAdd.hAdd \u03c4' \u2191(HSub.hSub n q))))\n            (Statements.chiSquaredCDF (HSub.hSub n q) (HAdd.hAdd (Neg.neg \u03c4') \u2191(HSub.hSub n q))))\n          \u03b5"
+      },
+      {
+        "name": "Statements.ecutThresholdSpec._proof_1",
+        "file": "Statements/Basic.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.iidGaussian",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          85,
+          87
+        ],
+        "sha256": "cd94722ba0ca5c6727cb2975f61af9f32a308e9c3916ae8937e8f22121f57ac9",
+        "noncomputable": true,
+        "pp_no_notation": "(n : Nat) \u2192 Real \u2192 MeasureTheory.Measure (Fin n \u2192 Real) := fun n \u03c3 => MeasureTheory.Measure.pi fun x => ProbabilityTheory.gaussianReal 0 \u27e8HPow.hPow \u03c3 2, \u22ef\u27e9"
+      },
+      {
+        "name": "Statements.iidGaussian._proof_1",
+        "file": "Statements/Basic.lean",
+        "lines": null,
+        "sha256": "f61b0991704241273f21e9b97dca0db337b0a275deef842a0acd47fe06a7d1e7",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (\u03c3 : Real), LE.le 0 (HPow.hPow \u03c3 2)"
+      },
+      {
+        "name": "Statements.lsemNoiseMeasure",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          117,
+          120
+        ],
+        "sha256": "79f6199fac3824f1c132b3496c46e73e56c2c2b4945183c7062108181a2c91d9",
+        "noncomputable": true,
+        "pp_no_notation": "(d n : Nat) \u2192 Real \u2192 MeasureTheory.Measure (Fin d \u2192 Fin n \u2192 Real) := fun d n \u03c3 => MeasureTheory.Measure.pi fun x => Statements.iidGaussian n \u03c3"
+      },
+      {
+        "name": "Statements.lsemObs",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          122,
+          126
+        ],
+        "sha256": "831ff75dde148bef2d0c3c57ff0e0cb92e9207fe6b87214ec2314a41a9b23885",
+        "noncomputable": true,
+        "pp_no_notation": "{d n : Nat} \u2192 Matrix (Fin d) (Fin d) Real \u2192 (Fin d \u2192 Fin n \u2192 Real) \u2192 Fin d \u2192 Fin n \u2192 Real := fun {d n} A W i k => Finset.univ.sum fun j => HMul.hMul (Inv.inv (HSub.hSub 1 A) i j) (W j k)"
+      },
+      {
+        "name": "Statements.olsHat",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          98,
+          100
+        ],
+        "sha256": "177ad384383c60925b33142566bec15675a612b0629d4c0f7071d461cb39be66",
+        "noncomputable": true,
+        "pp_no_notation": "{n p : Nat} \u2192 Matrix (Fin n) (Fin p) Real \u2192 (Fin n \u2192 Real) \u2192 Fin p \u2192 Real := fun {n p} X y => (HMul.hMul (Inv.inv (HMul.hMul X.transpose X)) X.transpose).mulVec y"
+      },
+      {
+        "name": "Statements.olsRSS",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          102,
+          104
+        ],
+        "sha256": "091c21a19a99cfe370c47bbbeca1af1093d8b4c266c5a50a0a2bf4321c2ac2c5",
+        "noncomputable": true,
+        "pp_no_notation": "{n p : Nat} \u2192 Matrix (Fin n) (Fin p) Real \u2192 (Fin n \u2192 Real) \u2192 Real := fun {n p} X y => Finset.univ.sum fun k => HPow.hPow (HSub.hSub (y k) (X.mulVec (Statements.olsHat X y) k)) 2"
+      },
+      {
+        "name": "Statements.parents",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          112,
+          115
+        ],
+        "sha256": "23e0e666f8b2380efbe30daeade7c2b0596aafc1a0ce27706e0124f009f45870",
+        "noncomputable": true,
+        "pp_no_notation": "{d : Nat} \u2192 Matrix (Fin d) (Fin d) Real \u2192 Fin d \u2192 Finset (Fin d) := fun {d} A i => Finset.filter (fun u => Ne (A i u) 0) Finset.univ"
+      },
+      {
+        "name": "Statements.stdGaussianPi",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          81,
+          83
+        ],
+        "sha256": "17c25bea9d0d17584d333992a03e68e49f534fa4568f0123281aa17731553932",
+        "noncomputable": true,
+        "pp_no_notation": "(n : Nat) \u2192 MeasureTheory.Measure (Fin n \u2192 Real) := fun n => MeasureTheory.Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1"
+      },
+      {
+        "name": "Statements.subMatrix",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          128,
+          132
+        ],
+        "sha256": "8d91e070c0cf229ddf4d295ba49112a235b1ba4791a76647c5c24220b6304d3f",
+        "noncomputable": false,
+        "pp_no_notation": "{d n : Nat} \u2192 (Fin d \u2192 Fin n \u2192 Real) \u2192 (S : Finset (Fin d)) \u2192 Matrix (Fin n) (Fin S.card) Real := fun {d n} X S k m => X ((S.orderEmbOfFin \u22ef) m) k"
+      },
+      {
+        "name": "Statements.subMatrix._proof_1",
+        "file": "Statements/Basic.lean",
+        "lines": null,
+        "sha256": "62420d6e12dbcf59f57d1e93cbb8f94b6883f40f2e25c9e5f324182d1009138a",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {d : Nat} (S : Finset (Fin d)), Eq S.card S.card"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.SatisfyConstraint",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        90,
+        123
+      ],
+      "construct": "ENNReal.toReal"
+    },
+    {
+      "constant": "Statements.SatisfyConstraint",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        90,
+        123
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.SatisfyConstraint",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        90,
+        123
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.chiSquaredCDF",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        94,
+        96
+      ],
+      "construct": "ENNReal.toReal"
+    },
+    {
+      "constant": "Statements.ecutThresholdSpec",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        140,
+        147
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.ecutThresholdSpec",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        140,
+        147
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "Statements.lsemObs",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        122,
+        126
+      ],
+      "construct": "Inv.inv",
+      "type": "a bound type"
+    },
+    {
+      "constant": "Statements.lsemObs",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        122,
+        126
+      ],
+      "construct": "Matrix.inv"
+    },
+    {
+      "constant": "Statements.olsHat",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        98,
+        100
+      ],
+      "construct": "Inv.inv",
+      "type": "a bound type"
+    },
+    {
+      "constant": "Statements.olsHat",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        98,
+        100
+      ],
+      "construct": "Matrix.inv"
+    }
+  ]
+}

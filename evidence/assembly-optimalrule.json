@@ -1,0 +1,320 @@
+{
+  "declaration": "Assembly.optimalrule",
+  "contract": "AssemblyContract.lean",
+  "expected": "Statements.OptimalRule",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "3bd5e69a692fa885f6617edee8ff8549c0d738eb99691f8d03481750f5a34329",
+    "AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+    "Prelude.lean": "150d8348e11292e65ddea5d044952faac27052dc09ad23455eee85c01dfb4cb3",
+    "Proofs/ChiSquaredLemma.lean": "2f831dbb683ace27b0cc25df9a17ea27aa9f422dc5031f152a5005db1923fa31",
+    "Proofs/Converse.lean": "aae198e4d4d6cc477a83e50a8a001409eee337aab6f2763c7de5b5ea51ee4bdc",
+    "Proofs/OptimalRule.lean": "717b0f0415fd850407d7487612b6d5fba97f45e598f0f1f6b325124cb611a6c0",
+    "Proofs/RSSChi.lean": "75be1e9194e54d0d336dfff2a6f4a7ed9f42c3e4915eeddf059b76c653f756e9",
+    "Proofs/SatisfyConstraint.lean": "474aa3fe08a1527469e2c241fad0ee1fffc3656aa83ffdb574db57f5e047ddc5",
+    "Proofs/UpperBound.lean": "d0f3c49b1d4cd6406b1ce368585571ab6866c579f91b1ef09a18e258aacbb594",
+    "Routine.lean": "6138f88ebe57c0b94342b52ebe68fbe3ff2e39f192dae4e99ad339388b269447",
+    "Routine/LinearAlgebra.lean": "386b9953940971055ccb2ef600f910d3d0ea5b1618b2177f197df17035198bd1",
+    "Routine/Measure.lean": "cf07e67268a5913f32c41255cfdd41133c96feb50dabdd13c9391ab3f9ec05fa",
+    "Statements.lean": "b58ffdf6f3db026e986618b45d1893ae375d7f486b6b07f076e3a5c05a8c667f",
+    "Statements/Basic.lean": "b1a497688b1235f6abc5b85f2890e2e7b6532efd9afc4f7afca9d6002cbcae37",
+    "Statements/Claims.lean": "a744e8dc9f5a2694278772863864dd0451f11ee17cb52d7e90f9a3bb6cdefb96",
+    "lake-manifest.json": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c",
+    "lakefile.toml": "939890ebb1370f90851d6fef37e5e729a48afa556f48aefba7f06e4acf15f09a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 552,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.optimalrule' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "routine": [
+    "Routine",
+    "Routine.LinearAlgebra",
+    "Routine.Measure"
+  ],
+  "used_local_theorems": [
+    "Proofs.optimalRule",
+    "Proofs.optimalRule._simp_1_1",
+    "Proofs.optimalRule._simp_1_2",
+    "Proofs.optimalRule._simp_1_3",
+    "Proofs.optimalRule._simp_1_4",
+    "Proofs.optimalRule._simp_1_5",
+    "Proofs.optimalRule._simp_1_6",
+    "Statements.EdgeTestProblem.hP_eq",
+    "Statements.EdgeTestProblem.hP_prob",
+    "Statements.EdgeTestProblem.hQ_prob",
+    "Statements.EdgeTestProblem.hr_meas",
+    "Statements.EdgeTestProblem.hr_nonneg",
+    "Statements.EdgeTestProblem.hwMinus_pos",
+    "Statements.EdgeTestProblem.hwPlus_pos",
+    "Statements.EdgeTestProblem.hwPlus_sum",
+    "_private.Proofs.OptimalRule.0.Proofs.integrable_r",
+    "_private.Proofs.OptimalRule.0.Proofs.integral_P_eq_integral_mul_Q",
+    "_private.Proofs.OptimalRule.0.Proofs.optDetector_fpr_eq",
+    "_private.Proofs.OptimalRule.0.Proofs.optDetector_isDetector",
+    "_private.Proofs.OptimalRule.0.Proofs.prob_r_le_zero"
+  ],
+  "used_local_statements": [
+    "Statements.IsDetector"
+  ],
+  "reachable_local_defs": 11,
+  "reachable_local_theorems": 20,
+  "statement": {
+    "expected": "Statements.OptimalRule",
+    "sha256": "71d6d7c925f11b8f1410a23183fe43de5e4372b4e838222a7879b11c52d8e798",
+    "constants": [
+      {
+        "name": "Statements.EdgeTestProblem",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          8,
+          29
+        ],
+        "sha256": "5bdb29915e65c98720325e4a54f434f00aa101339378687a9b45546898176e2f",
+        "noncomputable": false,
+        "pp_no_notation": "(\u03b9 : Type) \u2192 [Fintype \u03b9] \u2192 (\u03a9 : Type) \u2192 [MeasurableSpace \u03a9] \u2192 Type"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.P",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "e89f9665bd0ec8e1aa75105a3506700bb31f7125f972111ef8d90933ab5c8b98",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 MeasureTheory.Measure \u03a9 := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.3"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.Q",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "a9faa390002cda23aa97cb4ee8d6ef855460593a209bafcb1841caf8f42ceefc",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 MeasureTheory.Measure \u03a9 := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.4"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.mk",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "8e578bd08228aacc3fa4d19b644f344dcc32b7fc6e14f93c12c3bcbebdb74ae0",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03a9 : Type} \u2192\n      [inst_1 : MeasurableSpace \u03a9] \u2192\n        (wPlus wMinus : \u03b9 \u2192 Real) \u2192\n          (P Q : \u03b9 \u2192 MeasureTheory.Measure \u03a9) \u2192\n            (r : \u03b9 \u2192 \u03a9 \u2192 Real) \u2192\n              (\u2200 (e : \u03b9), LT.lt 0 (wPlus e)) \u2192\n                Eq (Finset.univ.sum fun e => wPlus e) 1 \u2192\n                  (\u2200 (e : \u03b9), LT.lt 0 (wMinus e)) \u2192\n                    Eq (Finset.univ.sum fun e => wMinus e) 1 \u2192\n                      (\u2200 (e : \u03b9), MeasureTheory.IsProbabilityMeasure (P e)) \u2192\n                        (\u2200 (e : \u03b9), MeasureTheory.IsProbabilityMeasure (Q e)) \u2192\n                          (\u2200 (e : \u03b9), Measurable (r e)) \u2192\n                            (\u2200 (e : \u03b9) (x : \u03a9), LE.le 0 (r e x)) \u2192\n                              (\u2200 (e : \u03b9), Eq (P e) ((Q e).withDensity fun x => ENNReal.ofReal (r e x))) \u2192\n                                Statements.EdgeTestProblem \u03b9 \u03a9"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.r",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "e1f965c03d9800b5861f9889382ab6b63167f99483a9d022e36583422a2b6f72",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 \u03a9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.5"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.wMinus",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "feeff3ed84a143bcf10557d3b20baffbcf1ffe8eed080fc4c1d3f90cb8d509ee",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192 [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.2"
+      },
+      {
+        "name": "Statements.EdgeTestProblem.wPlus",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "4420f6e851814237d4f256e1f4adb916cda87b6f8cda7c77020ae3ef605d131a",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type} \u2192 [inst : Fintype \u03b9] \u2192 {\u03a9 : Type} \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 \u03b9 \u2192 Real := fun \u03b9 [Fintype \u03b9] \u03a9 [MeasurableSpace \u03a9] self => self.1"
+      },
+      {
+        "name": "Statements.IsDetector",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          31,
+          33
+        ],
+        "sha256": "016ff978658dad771af7e3afc68e8ff07070fc2c34080003eec064e7cb675cde",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192 [MeasurableSpace \u03a9] \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Prop := fun {\u03b9 \u03a9} [MeasurableSpace \u03a9] \u03c6 =>\n  \u2200 (e : \u03b9), And (Measurable (\u03c6 e)) (\u2200 (x : \u03a9), And (LE.le 0 (\u03c6 e x)) (LE.le (\u03c6 e x) 1))"
+      },
+      {
+        "name": "Statements.OptimalRule",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          8,
+          22
+        ],
+        "sha256": "e304c3d5e0c0e25363d577d52fbab4363e2165e5fe85f6d32190bedbc142f119",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {\u03b9 \u03a9 : Type} [inst : Fintype \u03b9] [Nonempty \u03b9] [inst_2 : MeasurableSpace \u03a9] (prob : Statements.EdgeTestProblem \u03b9 \u03a9)\n  (\u03b5 : Real),\n  LT.lt 0 \u03b5 \u2192\n    LT.lt \u03b5 1 \u2192\n      Exists fun \u03b3 =>\n        Exists fun \u03b7 =>\n          And (LT.lt 0 \u03b3)\n            (And (LE.le 0 \u03b7)\n              (And (LE.le \u03b7 1)\n                (And (Statements.IsDetector (Statements.optDetector prob \u03b3 \u03b7))\n                  (And (Eq (Statements.fpr prob (Statements.optDetector prob \u03b3 \u03b7)) \u03b5)\n                    (\u2200 (\u03c6 : \u03b9 \u2192 \u03a9 \u2192 Real),\n                      Statements.IsDetector \u03c6 \u2192\n                        LE.le (Statements.fpr prob \u03c6) \u03b5 \u2192\n                          LE.le (Statements.fnr prob (Statements.optDetector prob \u03b3 \u03b7)) (Statements.fnr prob \u03c6))))))"
+      },
+      {
+        "name": "Statements.fnr",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          40,
+          43
+        ],
+        "sha256": "6822dcd5de1ad8d4d0948254bd61d819c48af04ad9cb4637069b436b9af3cf4d",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Real := fun {\u03b9 \u03a9} [Fintype \u03b9] [MeasurableSpace \u03a9] prob \u03c6 =>\n  Finset.univ.sum fun e => HMul.hMul (prob.wMinus e) (MeasureTheory.integral (prob.Q e) fun x => HSub.hSub 1 (\u03c6 e x))"
+      },
+      {
+        "name": "Statements.fpr",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          35,
+          38
+        ],
+        "sha256": "f4563cdfa49b41858c50742f32aa85345be32bf2154bfd4c7bc1e79ab9fa7dd9",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 Real := fun {\u03b9 \u03a9} [Fintype \u03b9] [MeasurableSpace \u03a9] prob \u03c6 =>\n  Finset.univ.sum fun e => HMul.hMul (prob.wPlus e) (MeasureTheory.integral (prob.P e) fun x => \u03c6 e x)"
+      },
+      {
+        "name": "Statements.optDetector",
+        "file": "Statements/Basic.lean",
+        "lines": [
+          45,
+          52
+        ],
+        "sha256": "762fd97558c832868b6858cba857a5d90edc4e854453db482ae0612d489a53a7",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 \u03a9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192 [inst_1 : MeasurableSpace \u03a9] \u2192 Statements.EdgeTestProblem \u03b9 \u03a9 \u2192 Real \u2192 Real \u2192 \u03b9 \u2192 \u03a9 \u2192 Real := fun {\u03b9 \u03a9} [Fintype \u03b9] [MeasurableSpace \u03a9] prob \u03b3 \u03b7 e x =>\n  ite (LT.lt (prob.r e x) (HMul.hMul (HDiv.hDiv (prob.wMinus e) (prob.wPlus e)) \u03b3)) 1\n    (ite (Eq (prob.r e x) (HMul.hMul (HDiv.hDiv (prob.wMinus e) (prob.wPlus e)) \u03b3)) (HSub.hSub 1 \u03b7) 0)"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.EdgeTestProblem.mk",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        10,
+        10
+      ],
+      "construct": "ENNReal.ofReal"
+    },
+    {
+      "constant": "Statements.fnr",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        40,
+        43
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.fpr",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        35,
+        38
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.optDetector",
+      "file": "Statements/Basic.lean",
+      "lines": [
+        45,
+        52
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ]
+}
