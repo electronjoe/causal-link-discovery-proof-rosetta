@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "edits": {
+    "thm2-conditioning-descendants": {
+      "claim": "satisfyconstraint",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix D (Proof of Theorem 2), Appendix.tex:336",
+      "original": "From Lemma \\ref{RSSChi}, $\\frac{\\hat{\\sigma}^{*2}_i}{\\sigma^2}$ follows a chi-squared distribution with $n-p$ degrees of freedom conditioned on $\\boldsymbol{X}^{\\setminus i,j}$.",
+      "replacement": "Taking the event inclusion and union bound unconditionally under $\\mathbb{P}_{\\boldsymbol{A}}$ before conditioning, and then conditioning the first term only on $\\{Z_k(i)\\}_{k=1}^n$ (and the second term only on $\\{Z_k(j)\\}_{k=1}^n$), Lemma \\ref{chisquaredlemma} yields that $\\frac{\\hat{\\sigma}^{*2}_i}{\\sigma^2}$ conditioned on $\\{Z_k(i)\\}_{k=1}^n$ follows a chi-squared distribution with $n-p$ degrees of freedom.",
+      "reason": "Conditioning on X^{\\setminus i,j} (all nodes except i and j) conditions on any descendants of i or j in V \\setminus {i,j}, which depend on the exogenous noise W(i) or W(j) and break the chi-squared distribution in Lemma RSSChi. Repair by taking the union bound unconditionally under P_A first, then conditioning each single-vertex term only on its own parent set Z(i) or Z(j).",
+      "status": "Proposed"
+    },
+    "thm2-conditional-remark": {
+      "claim": "satisfyconstraint",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section IV (Remark after Proof Sketch of Theorem 2), CUT.tex:126",
+      "original": "Notice that in the proof of Theorem \\ref{satisfyconstraint} it is shown that for any $\\boldsymbol{A}$ (with both $\\boldsymbol{A}_{i,j}=0 $ and $\\boldsymbol{A}_{j,i}=0$ and $\\boldsymbol{X}^{\\setminus i,j}$ we have $\\mathbb{P}_{\\boldsymbol{A}}(\\hat{\\boldsymbol{\\chi}}_{i,j}=1|\\boldsymbol{X}^{\\setminus i,j}) \\leq \\epsilon$.",
+      "replacement": "Notice that in the repaired proof of Theorem \\ref{satisfyconstraint} it is shown that for any DAG $\\boldsymbol{A}$ with $\\boldsymbol{A}_{i,j}=0$ and $\\boldsymbol{A}_{j,i}=0$ we have the unconditional non-Bayesian bound $\\mathbb{P}_{\\boldsymbol{A}}(\\hat{\\boldsymbol{\\chi}}_{i,j}=1) \\leq \\epsilon$.",
+      "reason": "The conditional bound given X^{\\setminus i,j} fails when i or j has descendants in V \\setminus {i,j}; however, the unconditional fixed-DAG bound P_A(\\hat{\\chi}_{i,j}=1) <= \\epsilon still holds and yields the non-Bayesian guarantee.",
+      "status": "Proposed"
+    },
+    "thm2-sample-size-guard": {
+      "claim": "satisfyconstraint",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section IV (Theorem 2), CUT.tex:77",
+      "original": "Assume we have a LSEM, and that $\\boldsymbol{A}\\sim \\pi_{\\boldsymbol{A}}$. Then, for any number of samples $n$ and any given false positive tolerance $\\epsilon$, the false positive rate of $\\epsilon$-CUT, denoted by $\\epsilon^+_1$, satisfies $\\epsilon^+_1 \\leq \\epsilon$.",
+      "replacement": "Assume we have a LSEM with $\\sigma^2 > 0$, and that $\\boldsymbol{A}\\sim \\pi_{\\boldsymbol{A}}$. Then, for any number of samples $n > d - 2$ (or $n > \\max_{i\\in\\mathcal{V}} |\\mathcal{Z}(i)|$ for the true parent sets) and any false positive tolerance $\\epsilon \\in (0, 1]$, the false positive rate of $\\epsilon$-CUT, denoted by $\\epsilon^+_1$, satisfies $\\epsilon^+_1 \\leq \\epsilon$.",
+      "reason": "When n <= p (where p = |Z(i)| <= d - 2), the OLS Gram matrix Z(i)^T Z(i) is singular and the chi-squared distribution with n - p degrees of freedom in Algorithm 1 and Lemma 1 is undefined/degenerate. Also requires sigma^2 > 0 and epsilon in (0, 1].",
+      "status": "Proposed"
+    },
+    "lem1-sample-size-rank": {
+      "claim": "chisquaredlemma",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section IV (Lemma 1), CUT.tex:69",
+      "original": "For any $n$ and $i\\in\\mathcal{V}$ let $\\mathcal{Z}(i)$ and $Z_k(i)$ be defined as in the top of Section \\ref{Sec::problemformulation}.",
+      "replacement": "For any $i\\in\\mathcal{V}$ with parent set $\\mathcal{Z}(i)$ of size $p = |\\mathcal{Z}(i)|$ and any sample size $n > p$, let $Z_k(i)$ be defined as in Section \\ref{Sec::problemformulation} (so the $n \\times p$ parent matrix has full column rank $p$ almost surely).",
+      "reason": "Lemma 1 omits the requirement n > p (and full column rank of the parent design matrix, which holds a.s. for n >= p under the non-degenerate Gaussian LSEM) needed for (Z^T Z)^{-1} and the chi^2_{n-p} distribution.",
+      "status": "Proposed"
+    },
+    "lem2-rank-independence-typo": {
+      "claim": "RSSChi",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix E (Lemma 2), Appendix.tex:374-381",
+      "original": "Let $\\{X_k\\}_{k=1}^n$ be a \\textbf{fixed} dataset of $p$-dimensional vectors. Let $\\boldsymbol{X}$ be the matrix constructed by taking the $k$th row as $X_k^\\top$. Let $y_k$ be defined as \n    \\begin{equation*}\n        y_k = X_k^\\top \\alpha + w_k,\n    \\end{equation*}\n    where $\\alpha$ is a vector of coefficients and $w_k$ is zero mean Gaussian noise with variance $\\sigma^2$. Furthermore, let $\\hat{\\alpha} = (\\boldsymbol{X}^\\top\\boldsymbol{X})^{-1}\\boldsymbol{X}^\\top Y$, i.e., the ordinary least squares estimate of $\\alpha$, where $Y = [y_1, y_2, ..., y_n]^\\top$. Then,\n    \\begin{equation*}\n        \\frac{1}{\\sigma^2}\\sum_{k=1}^n (y_k - X_k\\hat{\\alpha})^2,\n    \\end{equation*}",
+      "replacement": "Let $\\{X_k\\}_{k=1}^n$ be a \\textbf{fixed} dataset of $p$-dimensional vectors with $n > p$ such that the $n \\times p$ matrix $\\boldsymbol{X}$ (whose $k$th row is $X_k^\\top$) has full column rank $p$ (so $\\boldsymbol{X}^\\top\\boldsymbol{X}$ is invertible). Let $y_k = X_k^\\top \\alpha + w_k$, where $\\alpha \\in \\mathbb{R}^p$ and $\\{w_k\\}_{k=1}^n$ are i.i.d.\\ zero-mean Gaussian random variables with variance $\\sigma^2 > 0$. Furthermore, let $\\hat{\\alpha} = (\\boldsymbol{X}^\\top\\boldsymbol{X})^{-1}\\boldsymbol{X}^\\top Y$, where $Y = [y_1, y_2, \\dots, y_n]^\\top$. Then\n    \\begin{equation*}\n        \\frac{1}{\\sigma^2}\\sum_{k=1}^n (y_k - X_k^\\top\\hat{\\alpha})^2\n    \\end{equation*}",
+      "reason": "Lemma 2 omits n > p, full column rank of X (needed for (X^T X)^{-1} and trace(Q) = n - p), independence of w_1,...,w_n, and sigma^2 > 0, and has a transpose typo X_k\\hat{\\alpha} instead of X_k^\\top\\hat{\\alpha}.",
+      "status": "Proposed"
+    },
+    "algo1-ols-transpose-typo": {
+      "claim": "satisfyconstraint",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section IV (Algorithm 1, Step 1a), CUT.tex:11",
+      "original": "\\hat{\\alpha} = (\\hat{\\boldsymbol{Z}}(i)\\hat{\\boldsymbol{Z}}(i)^\\top)^{-1}\\hat{\\boldsymbol{Z}}(i)^\\top \\boldsymbol{X}(i)",
+      "replacement": "\\hat{\\alpha} = (\\hat{\\boldsymbol{Z}}(i)^\\top\\hat{\\boldsymbol{Z}}(i))^{-1}\\hat{\\boldsymbol{Z}}(i)^\\top \\boldsymbol{X}(i)",
+      "reason": "Since \\hat{Z}(i) is n x p, the OLS Gram matrix is \\hat{Z}(i)^\\top \\hat{Z}(i) (p x p), not \\hat{Z}(i)\\hat{Z}(i)^\\top (n x n).",
+      "status": "Proposed"
+    },
+    "thm1-eta-flip": {
+      "claim": "optimalrule",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section III (Theorem 1) vs Appendix C, Appendix.tex:171",
+      "original": "+ \\eta P_{i,j} \\bigg( \\frac{dP_{i,j}}{dQ_{i,j}} = \\frac{w_{i,j}^-}{w_{i,j}^+}\\gamma\\bigg)\\Bigg)",
+      "replacement": "+ (1 - \\eta) P_{i,j} \\bigg( \\frac{dP_{i,j}}{dQ_{i,j}} = \\frac{w_{i,j}^-}{w_{i,j}^+}\\gamma\\bigg)\\Bigg)",
+      "reason": "Results.tex defines the optimal detector to declare 1 on the equality boundary iff U > \\eta (which has probability 1 - \\eta for U ~ Uniform[0,1]), whereas Appendix.tex:169-178 adds +\\eta P_{i,j}(boundary). Either replace \\eta with 1 - \\eta in Appendix.tex or swap U <= \\eta and U > \\eta in Theorem 1.",
+      "status": "Proposed"
+    },
+    "thm1-eta-arbitrary-at-equality": {
+      "claim": "optimalrule",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix C (Proof of Theorem 1), Appendix.tex:166",
+      "original": "otherwise choose $\\eta$ arbitrarily.",
+      "replacement": "otherwise set $\\eta = 1$ (under the $U > \\eta$ convention of Theorem \\ref{optimalrule}, or boundary acceptance probability $0$) whenever the boundary has positive $P_{i,j}$-mass, and arbitrarily only if the boundary has probability $0$.",
+      "reason": "When the strict-inequality sum already equals \\epsilon, choosing \\eta arbitrarily violates \\epsilon^+ = \\epsilon (and even feasibility \\epsilon^+ <= \\epsilon) whenever the equality boundary has positive probability under P_{i,j}.",
+      "status": "Proposed"
+    },
+    "thm1-lagrangian-weights-swapped": {
+      "claim": "optimalrule",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix C (Proof of Theorem 1), Appendix.tex:194",
+      "original": "the estimator $\\hat{\\boldsymbol{\\chi}}$ should be such that $\\hat{\\boldsymbol{\\chi}}_{i,j}=0$ if $w^+_{i,j}Q_{i,j} \\leq \\lambda_0 w_{i,j}^-P_{i,j}(X_1,...,X_n)$ and $\\hat{\\boldsymbol{\\chi}}_{i,j}=1$ otherwise.",
+      "replacement": "the estimator $\\hat{\\boldsymbol{\\chi}}$ should be such that $\\hat{\\boldsymbol{\\chi}}_{i,j}=0$ if $w^-_{i,j}Q_{i,j}(X_1,...,X_n) \\leq \\lambda_0 w_{i,j}^+P_{i,j}(X_1,...,X_n)$ and $\\hat{\\boldsymbol{\\chi}}_{i,j}=1$ otherwise.",
+      "reason": "Appendix.tex:194 swaps w^+_{i,j} and w^-_{i,j} relative to the Lagrangian objective on lines 189-191 (w^-_{i,j} Q_{i,j} vs \\lambda_0 w^+_{i,j} P_{i,j}).",
+      "status": "Proposed"
+    },
+    "prop1-lambda1-and-ref": {
+      "claim": "upperbound",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section III (Proposition 1), Results.tex:33",
+      "original": "For the detector $\\hat{\\boldsymbol{\\chi}}^*$ given in Proposition \\ref{optimalrule}, we have, for any $\\lambda\\in[0,1]$",
+      "replacement": "For the detector $\\hat{\\boldsymbol{\\chi}}^*$ given in Theorem \\ref{optimalrule} (with $\\gamma > 0$), we have, for any $\\lambda\\in[0,1)$ (and at $\\lambda = 1$ via the continuous limit $e^{-(1-\\lambda)D_\\lambda} \\to 1$)",
+      "reason": "References 'Proposition 1' instead of 'Theorem 1', and Appendix A defines D_\\lambda with 1/(\\lambda - 1) which has a 0/0 singularity at \\lambda = 1 (the proof also assumes \\lambda > 0 and \\gamma > 0).",
+      "status": "Proposed"
+    },
+    "prop1-proof-weight-typos": {
+      "claim": "upperbound",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix B (Proof of Proposition 1), Appendix.tex:26-28",
+      "original": "&\\overset{(a)}{\\leq}  \\int_{\\mathcal{X}} \\Big( \\frac{w_{i,j}^+}{w_{i,j}^1} \\frac{1}{\\gamma}\\frac{dP_{i,j}}{dQ_{i,j}} \\Big)^\\lambda dQ_{i,j}\n    \\\\\n    &= \\Big(\\frac{w_{i,j}^+}{w_{i,j}^+}\\Big)^\\lambda\\frac{1}{\\gamma^\\lambda} \\int_{\\mathcal{X}} \\Big( \\frac{dP_{i,j}}{dQ_{i,j}} \\Big)^{\\lambda} dQ_{i,j},",
+      "replacement": "&\\overset{(a)}{\\leq}  \\int_{\\mathcal{X}} \\Big( \\frac{w_{i,j}^+}{w_{i,j}^-} \\frac{1}{\\gamma}\\frac{dP_{i,j}}{dQ_{i,j}} \\Big)^\\lambda dQ_{i,j}\n    \\\\\n    &= \\Big(\\frac{w_{i,j}^+}{w_{i,j}^-}\\Big)^\\lambda\\frac{1}{\\gamma^\\lambda} \\int_{\\mathcal{X}} \\Big( \\frac{dP_{i,j}}{dQ_{i,j}} \\Big)^{\\lambda} dQ_{i,j},",
+      "reason": "Typos w_{i,j}^1 (line 26) and w_{i,j}^+/w_{i,j}^+ (line 28) should both have denominator w_{i,j}^-.",
+      "status": "Proposed"
+    },
+    "prop2-lambda1-and-parentheses": {
+      "claim": "converse",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Appendix C (Proof of Proposition 2), Appendix.tex:147",
+      "original": "\\exp\\bigg\\{-D'_{\\lambda}(P_{i,j}||Q_{i,j})+(1-2)\\lambda \\sqrt{2D_{\\lambda}''(P_{i,j}||Q_{i,j})}\\bigg\\}\\bigg\\}",
+      "replacement": "\\exp\\bigg\\{-D'_{\\lambda}(P_{i,j}||Q_{i,j})+(1-2\\lambda) \\sqrt{2D_{\\lambda}''(P_{i,j}||Q_{i,j})}\\bigg\\}\\bigg\\}",
+      "reason": "Misplaced closing parenthesis writes (1-2)\\lambda instead of (1-2\\lambda) (matching Proposition 2 and Appendix.tex:127). Also Proposition 2's \\lambda \\in [0,1] hits the 0/0 singularity in D_\\lambda at \\lambda = 1 unless restricted to \\lambda \\in [0,1) or continuously extended.",
+      "status": "Proposed"
+    },
+    "example-2node-det-sqrt": {
+      "claim": "optimalrule",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section III (Two-node Gaussian example, Eq. 11), Results.tex:118",
+      "original": "\\frac{e^{-\\frac{1}{2\\sigma^2}X_k^\\top (I-\\boldsymbol{A}_i(a))^{\\top}(I-\\boldsymbol{A}_i(a))X_k}}{2\\pi |\\sigma^2 (I-\\boldsymbol{A}_i(a))^{-1}(I-\\boldsymbol{A}_i(a))^{-\\top}|}",
+      "replacement": "\\frac{e^{-\\frac{1}{2\\sigma^2}X_k^\\top (I-\\boldsymbol{A}_i(a))^{\\top}(I-\\boldsymbol{A}_i(a))X_k}}{2\\pi |\\sigma^2 (I-\\boldsymbol{A}_i(a))^{-1}(I-\\boldsymbol{A}_i(a))^{-\\top}|^{1/2}}",
+      "reason": "The 2-dimensional multivariate Gaussian density normalizing factor is 2\\pi |\\Sigma|^{1/2}, not 2\\pi |\\Sigma| (missing square root on the covariance determinant, off by a factor of \\sigma^2 since det(I - A_i(a)) = 1).",
+      "status": "Proposed"
+    },
+    "algo1-self-exclusion": {
+      "claim": "satisfyconstraint",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section IV (Algorithm 1, Step 1), CUT.tex:7",
+      "original": "For each $\\hat{\\mathcal{Z}}(i)\\in2^{\\mathcal{V}}$ and $\\hat{\\mathcal{Z}}(j)\\in2^{\\mathcal{V}}$ with $j\\notin \\hat{\\mathcal{Z}}(i)$ and $i\\notin \\hat{\\mathcal{Z}}(j)$",
+      "replacement": "For each $\\hat{\\mathcal{Z}}(i)\\in2^{\\mathcal{V}\\setminus\\{i,j\\}}$ and $\\hat{\\mathcal{Z}}(j)\\in2^{\\mathcal{V}\\setminus\\{i,j\\}}$ (i.e., $i,j\\notin \\hat{\\mathcal{Z}}(i)$ and $i,j\\notin \\hat{\\mathcal{Z}}(j)$)",
+      "reason": "Algorithm 1 Step 1 omits i notin \\hat{Z}(i) and j notin \\hat{Z}(j) (whereas Section IV-A CUT.tex:135 explicitly states subsets 'that do not contain i or j', giving 4^{d-2} pairs). Allowing i in \\hat{Z}(i) and j in \\hat{Z}(j) makes the OLS residuals identically 0 and forces \\hat{\\chi}_{i,j}=0.",
+      "status": "Proposed"
+    },
+    "thm1-randomization-prose-typo": {
+      "claim": "optimalrule",
+      "edition": "arXiv:2507.21570v1",
+      "location": "Section III (Discussion after Theorem 1), Results.tex:26",
+      "original": "the random variable $U$ controls our randomization to achieve the false negative rate exactly",
+      "replacement": "the random variable $U$ controls our randomization to achieve the false positive rate $\\epsilon$ exactly",
+      "reason": "Prose typo: randomization achieves the false positive rate constraint \\epsilon^+ = \\epsilon exactly, not the false negative rate.",
+      "status": "Proposed"
+    }
+  }
+}

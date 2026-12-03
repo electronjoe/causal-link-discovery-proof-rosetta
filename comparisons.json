@@ -1,0 +1,476 @@
+{
+  "optimalrule": {
+    "bindings": {
+      "paper": "325f8f41146f6f02f190ac65214331e042f702efd469d096196e9e9794e0a862",
+      "statement": "71d6d7c925f11b8f1410a23183fe43de5e4372b4e838222a7879b11c52d8e798",
+      "expected": "Statements.OptimalRule",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Theorem 1 (Results.tex:4-16; Setup.tex:8-58; Appendix.tex:155-196) states that under a prior pi_A on the DAG adjacency matrix A, with conditional edge distributions P_{i,j} (given chi_{i,j}=0) and Q_{i,j} (given chi_{i,j}=1), prior weights w^+_{i,j}, w^-_{i,j}, tolerance epsilon in (0,1), and U ~ Uniform[0,1]: (C1-C3) aggregated error rates are epsilon^+ = sum w^+_{i,j} P^+_{i,j} and epsilon^- = sum w^-_{i,j} Q^-_{i,j}; (C4) there exist shared edge-independent (gamma, eta) with eta in [0,1] such that the threshold rule declaring 1 if dP/dQ < (w^-/w^+)gamma, 1 if equality and U > eta, and 0 otherwise achieves epsilon^+ = epsilon; (C5) this detector minimizes epsilon^- among all detectors with epsilon^+ <= epsilon. Note: Results.tex outputs 1 on the boundary iff U > eta (prob 1-eta) while Appendix.tex:169-178 adds +eta P(boundary), Appendix.tex:166 erroneously lets eta be arbitrary when strict inequality equals epsilon, and Appendix.tex:194 swaps w^+ and w^-.",
+    "lean_reading": "Statements.OptimalRule (lean/Statements/Claims.lean:8-22) proves that for any finite nonempty index type iota, measurable space Omega, EdgeTestProblem prob (strictly positive normalized weights wPlus, wMinus summing to 1, probability measures P e, Q e, measurable nonnegative density r e with P e = (Q e).withDensity (ofReal o r e)), and 0 < epsilon < 1: there exist gamma > 0 and eta in [0,1] such that optDetector prob gamma eta (equal to 1 if r < (wMinus/wPlus)gamma, 1 - eta if =, and 0 if >) is measurable and [0,1]-valued (IsDetector), achieves fpr = epsilon, and satisfies fnr(optDetector) <= fnr(phi) for all measurable [0,1]-valued detectors phi with fpr(phi) <= epsilon. Uses only standard classical axioms; noncomputable definitions are fpr, fnr, optDetector.",
+    "paper_refs": "manuscript/tex/Results.tex:4-19,26-31,61-66; Setup.tex:8-58; Appendix.tex:155-196",
+    "lean_refs": "lean/Statements/Claims.lean:8-22 (Statements.OptimalRule); lean/Statements/Basic.lean:8-52",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lean makes implicit regularity hypotheses explicit (w^+ > 0, w^- > 0, P_e << Q_e with finite density r_e) and fixes the manuscript's eta vs. 1-eta boundary convention mismatch by following Results.tex (probability 1 - eta of declaring 1 on the tie boundary, setting eta = 1 when strict inequality hits epsilon).",
+    "actor": "Author",
+    "next": "Author to confirm the Results.tex (1 - eta) boundary convention and explicit positivity / absolute-continuity hypotheses, and apply the proposed edits to Appendix.tex:166, 171, and 194.",
+    "analysis": {
+      "summary": "The checked Lean theorem proves both existence of shared (gamma > 0, eta in [0,1]) achieving epsilon^+ = epsilon and Neyman-Pearson optimality (C4-C5) for the general aggregated edge-testing problem, while making implicit regularity guards explicit and resolving the manuscript's internal eta vs. 1-eta contradiction.",
+      "cases": [
+        {
+          "case": "C1-C3: Edge-testing model, weights, and likelihood ratios",
+          "paper": "Prior pi_A on DAGs yields conditional laws P_{i,j}, Q_{i,j}, weights w^+_{i,j}, w^-_{i,j}, and tolerance epsilon in (0,1); omits explicit positivity and absolute-continuity guards.",
+          "lean": "EdgeTestProblem explicitly assumes wPlus e > 0, wMinus e > 0, sum wPlus = sum wMinus = 1, probability measures P e, Q e, and P e = (Q e).withDensity r e (r e >= 0 measurable); represents randomized detectors directly as [0,1]-valued acceptance probabilities phi e x.",
+          "why": "Division w^-/w^+ and the Radon-Nikodym derivative dP/dQ require w^+ > 0 and P << Q; abstracting away the DAG prior to arbitrary EdgeTestProblem matches Remark 2 (Results.tex:65).",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C4: Existence of shared (gamma, eta) and tie-breaking convention",
+          "paper": "Results.tex:10-12 declares 1 on the boundary iff U > eta (probability 1 - eta), whereas Appendix.tex:169-178 uses +eta P(boundary) and Appendix.tex:166 lets eta be arbitrary when strict inequality equals epsilon.",
+          "lean": "optDetector assigns boundary acceptance probability 1 - eta (matching Results.tex) and sets eta = 1 (acceptance probability 0) whenever the strict-inequality sum already equals epsilon (and gamma > 0).",
+          "why": "Resolving the internal contradiction between Results.tex and Appendix.tex requires choosing one convention; following the theorem statement (Results.tex) and fixing Appendix.tex:166,171 is the minimal repair.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5: Optimality among all feasible detectors",
+          "paper": "For any detector with epsilon^+ <= epsilon, optimal detector minimizes epsilon^- (Appendix.tex:194 has swapped w^+/w^- typo in proof).",
+          "lean": "Proves fnr prob (optDetector prob gamma eta) <= fnr prob phi for all measurable [0,1]-valued detectors phi with fpr prob phi <= epsilon.",
+          "why": "Exact match on the optimality conclusion; Lean proves it cleanly via the corrected pointwise Neyman-Pearson inequality.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Applies to every aggregated edge-testing problem with positive weights and P_{i,j} << Q_{i,j} for 0 < epsilon < 1. Noncomputability of fpr/fnr/optDetector reflects measure-theoretic integration and real-number comparisons, consistent with Results.tex:74-121 noting that optimal detector computation is generally intractable.",
+      "default_assessments": {
+        "4e5dbbb0605035863388c51dc41d2fc9b7f0ec99cea9fd5a07aceb8df6b75a46": {
+          "status": "justified",
+          "explanation": "Guarded by EdgeTestProblem.hr_nonneg (forall e x, 0 <= r e x), so ENNReal.ofReal is never applied to a negative number."
+        },
+        "ddc8c128278d9d55824f5d04dc1cb714be44c51553bc74a5b630ba6da0297496": {
+          "status": "justified",
+          "explanation": "Guarded by IsDetector phi (measurable, values in [0,1]) and hQ_prob (Q e is a probability measure), ensuring Bochner integrability of 1 - phi e."
+        },
+        "e5aa55398ff4c24dd24f479ec28d58003da87adfda4dacb521dec1c74920677d": {
+          "status": "justified",
+          "explanation": "Guarded by IsDetector phi (measurable, values in [0,1]) and hP_prob (P e is a probability measure), ensuring Bochner integrability of phi e."
+        },
+        "1d53b3113c09fd3bba8e1f7c690512f0e6b7f095e268c57d693de37bfccd8b2d": {
+          "status": "justified",
+          "explanation": "Guarded by EdgeTestProblem.hwPlus_pos (forall e, 0 < wPlus e), so wMinus e / wPlus e never divides by zero."
+        }
+      },
+      "advice": "Confirm the Results.tex boundary convention (1 - eta) and explicit regularity hypotheses, and apply the proposed corrections to Appendix.tex:166, 171, and 194.",
+      "suggested_feedback": "Confirm that Theorem 1 assumes w^+_{i,j}, w^-_{i,j} > 0 and P_{i,j} << Q_{i,j}, and that Results.tex's U > eta boundary convention (with boundary acceptance probability 0 when strict inequality attains epsilon) is the intended one."
+    }
+  },
+  "upperbound": {
+    "bindings": {
+      "paper": "540aef8770715cf2dc7305981fb04f4b92458650988851ffcdb3e1c2f3219eb0",
+      "statement": "7ef782e03b06f865c90ecb3397b31bf857df5648550d787831fa826f1cfe4a2a",
+      "expected": "Statements.UpperBound",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Proposition 1 (Results.tex:32-41; Appendix.tex:2-9,19-35) states that for the optimal detector chi^* of Theorem 1 (misreferenced as 'Proposition 1') and any lambda in [0,1], epsilon^- <= sum_{i,j} (w^-_{i,j})^{1-lambda} (w^+_{i,j})^lambda gamma^{-lambda} exp(-(1-lambda) D_lambda(P_{i,j} || Q_{i,j})), where D_lambda(P||Q) = (1/(lambda-1)) log int (dP/dQ)^lambda dQ. Note: D_lambda has a 0/0 singularity at lambda = 1, the proof assumes lambda > 0 and gamma > 0, and Appendix.tex:26-28 has typos w^1_{i,j} and w^+_{i,j}/w^+_{i,j}.",
+    "lean_reading": "Statements.UpperBound (lean/Statements/Claims.lean:24-35) proves that for any EdgeTestProblem prob, any gamma > 0, eta in [0,1], and lam in [0,1) (excluding lam = 1), fnr prob (optDetector prob gamma eta) <= sum e, (wMinus e)^(1-lam) * (wPlus e)^lam * (1 / gamma^lam) * exp(-(1-lam) * renyiDiv (Q e) (r e) lam), where renyiDiv Q r lam = (1 / (lam - 1)) * log (int (r x)^lam dQ). Uses standard classical axioms.",
+    "paper_refs": "manuscript/tex/Results.tex:32-41; Setup.tex:8-58; Appendix.tex:2-9,19-35",
+    "lean_refs": "lean/Statements/Claims.lean:24-35 (Statements.UpperBound); lean/Statements/Basic.lean:8-29,40-62",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lean restricts lambda to [0, 1) (excluding lambda = 1 where Appendix A's D_lambda = (1/(lambda-1)) log int (dP/dQ)^lambda dQ has a 0/0 singularity) and explicitly requires gamma > 0, w^+ > 0, w^- > 0, P << Q.",
+    "actor": "Author",
+    "next": "Author to confirm restricting Proposition 1 to lambda in [0, 1) (or continuously extending exp(-(1-lambda) D_lambda) to 1 at lambda = 1) and fixing the typos in Results.tex:33 and Appendix.tex:26-28.",
+    "analysis": {
+      "summary": "The checked Lean theorem proves the exact Rényi-divergence upper bound (C5) for every threshold detector with gamma > 0 and eta in [0,1] (slightly stronger than restricting to the epsilon-calibrated threshold), restricted to lambda in [0,1) to avoid the 0/0 singularity in Appendix A's definition of D_lambda at lambda = 1.",
+      "cases": [
+        {
+          "case": "C1-C2: Detector and positivity hypotheses",
+          "paper": "Applies to the optimal detector of Theorem 1 without explicitly stating gamma > 0, w^+ > 0, w^- > 0, or P << Q.",
+          "lean": "Explicitly requires EdgeTestProblem (w^+ > 0, w^- > 0, P << Q) and gamma > 0, eta in [0,1] (does not require fpr = epsilon).",
+          "why": "gamma > 0 is required to divide by gamma^lambda (and Theorem 1 yields gamma > 0 for epsilon in (0,1)). Removing the fpr = epsilon side condition is strictly more general.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3-C4: Rényi order range lambda in [0,1] vs [0,1)",
+          "paper": "Quantifies over lambda in [0,1] while Appendix.tex:6 defines D_lambda with factor 1/(lambda - 1) (singular 0/0 at lambda = 1) and Appendix.tex:30 uses lambda > 0.",
+          "lean": "Quantifies over 0 <= lam < 1, avoiding the division by zero at lam = 1 while covering lam = 0 (with 0^0 = 1).",
+          "why": "With the literal formula D_lambda = (1/(lambda-1)) log int (dP/dQ)^lambda dQ, lambda = 1 hits Lean's 1/0 = 0 default; restricting to [0,1) keeps D_lambda non-singular.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5: Rényi-divergence upper bound inequality",
+          "paper": "epsilon^- <= sum_{i,j} (w^-_{i,j})^{1-lambda} (w^+_{i,j})^lambda gamma^{-lambda} exp(-(1-lambda) D_lambda(P_{i,j}||Q_{i,j})).",
+          "lean": "Proves the exact same inequality term for term.",
+          "why": "Exact algebraic and measure-theoretic match.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Covers all lambda in [0,1) for any gamma > 0 and eta in [0,1] (hence for the optimal detector of Theorem 1). At lambda = 1, the continuous limit exp(-(1-lambda) D_lambda) -> 1 yields the valid bound epsilon^- <= 1/gamma, omitted only because D_1 is singular in Appendix A's formula.",
+      "default_assessments": {
+        "4e5dbbb0605035863388c51dc41d2fc9b7f0ec99cea9fd5a07aceb8df6b75a46": {
+          "status": "justified",
+          "explanation": "Guarded by EdgeTestProblem.hr_nonneg (0 <= r e x)."
+        },
+        "a222591be96f0a1168ee2bb449e6051aacba6e15ffc727d07bbcae1a6a8b27e4": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < gamma, which implies gamma^lam > 0 so 1 / gamma^lam never divides by zero."
+        },
+        "ddc8c128278d9d55824f5d04dc1cb714be44c51553bc74a5b630ba6da0297496": {
+          "status": "justified",
+          "explanation": "Guarded by 0 <= eta <= 1, hr_meas, and hQ_prob, ensuring 1 - optDetector is measurable and bounded in [0,1], hence integrable under Q e."
+        },
+        "1d53b3113c09fd3bba8e1f7c690512f0e6b7f095e268c57d693de37bfccd8b2d": {
+          "status": "justified",
+          "explanation": "Guarded by hwPlus_pos (0 < wPlus e)."
+        },
+        "59064034bac4dae63809ddfd19e6f66f007ff9fa33769763f31c7dc7c2eff3cd": {
+          "status": "justified",
+          "explanation": "Guarded by lam < 1, so lam - 1 < 0 and 1 / (lam - 1) never divides by zero."
+        },
+        "04088e25a4e58729dc8373e7640165169f1cf1072ed9e9226548c72a74638c5c": {
+          "status": "justified",
+          "explanation": "Guarded because P e = r e * Q e is a probability measure with 0 <= lam < 1, proving 0 < renyiIntegral (Q e) (r e) lam (lemma renyiIntegral_pos)."
+        },
+        "f47963aad7fae05aa4e933f9a55c3da3a91878ed95da86b0a52a6b3f990190c5": {
+          "status": "justified",
+          "explanation": "Guarded by 0 <= (r e x)^lam <= 1 + r e x for 0 <= lam < 1 and integrability of r e under Q e."
+        }
+      },
+      "advice": "Confirm restricting lambda to [0,1) (or continuously extending D_1) and apply the proposed edits to Results.tex:33 and Appendix.tex:26-28.",
+      "suggested_feedback": "Confirm that Proposition 1 is intended for lambda in [0,1) (with continuous limit at lambda = 1) and gamma > 0."
+    }
+  },
+  "converse": {
+    "bindings": {
+      "paper": "f63d2773c879e0b72f5721daf6975deeb4fbeeea5276089a015153856bb61ebe",
+      "statement": "52e8ed1362f8237914bfab6b7b20f72937fab87de7ff60fb72ec31e11fa860cb",
+      "expected": "Statements.Converse",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Proposition 2 (Results.tex:43-60; Appendix.tex:2-18,36-153) states that for any detector satisfying epsilon^+ <= epsilon and any lambda in [0,1], epsilon^- >= (1/2) sum_{i,j} w^-_{i,j} exp(-(1-lambda) D_lambda - lambda D'_lambda - lambda sqrt(2 D''_lambda)) - epsilon max_{i,j} { (w^-_{i,j}/w^+_{i,j}) exp(-D'_lambda + (1-2 lambda) sqrt(2 D''_lambda)) }, where D'_lambda and D''_lambda are the mean and variance of log(dP/dQ) under the tilted measure F_lambda. Note: D_lambda is singular at lambda = 1, mutual absolute continuity and L^2(F_lambda) integrability of log(dP/dQ) are implicit, and Appendix.tex:147 has the typo (1-2)lambda.",
+    "lean_reading": "Statements.Converse (lean/Statements/Claims.lean:37-59) proves that for any EdgeTestProblem prob, any measurable [0,1]-valued detector phi with fpr prob phi <= epsilon, any 0 <= lam < 1, assuming forall e x, 0 < prob.r e x and forall e, Integrable (fun x => (log (prob.r e x))^2) (tiltedMeasure (prob.Q e) (prob.r e) lam): fnr prob phi satisfies the exact converse inequality with Finset.univ.sup' over the nonempty index set iota. Uses standard classical axioms.",
+    "paper_refs": "manuscript/tex/Results.tex:43-60; Setup.tex:8-58; Appendix.tex:2-18,36-153",
+    "lean_refs": "lean/Statements/Claims.lean:37-59 (Statements.Converse); lean/Statements/Basic.lean:8-43,54-77",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lean restricts lambda to [0, 1) (avoiding the lambda = 1 singularity in D_lambda) and explicitly assumes strict positivity 0 < r_e(x) and square-integrability of log(r_e) under F_lambda so D'_lambda and D''_lambda are well-defined and finite.",
+    "actor": "Author",
+    "next": "Author to confirm the lambda in [0,1) restriction and regularity hypotheses (mutual absolute continuity and finite tilted log-likelihood variance), and fix the (1-2)lambda typo in Appendix.tex:147.",
+    "analysis": {
+      "summary": "The checked Lean theorem proves the exact finite-sample Rényi converse bound (C5) for all measurable randomized detectors (stronger than the appendix proof's deterministic-set presentation), while restricting lambda to [0,1) and adding explicit strict-positivity and L^2(F_lambda) hypotheses required for D'_lambda and D''_lambda to be finite.",
+      "cases": [
+        {
+          "case": "C1-C2: Detector class and regularity hypotheses",
+          "paper": "Quantifies over any detector with epsilon^+ <= epsilon without explicitly stating 0 < dP/dQ, log(dP/dQ) in L^2(F_lambda), or w^+ > 0; Appendix.tex:52-53 restricts the proof to deterministic indicator sets.",
+          "lean": "Covers all measurable randomized detectors phi : iota -> Omega -> [0,1] (stronger than deterministic), while explicitly assuming w^+ > 0, 0 < r e x everywhere, and Integrable (log r e)^2 under tiltedMeasure.",
+          "why": "Strict positivity and L^2(F_lambda) integrability are needed for log(dP/dQ), D'_lambda, and D''_lambda to be finite and for Chebyshev's inequality to apply.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3-C4: Tilting order lambda in [0,1] vs [0,1)",
+          "paper": "Quantifies over lambda in [0,1], though D_lambda has a 1/(lambda-1) singularity at lambda = 1.",
+          "lean": "Quantifies over 0 <= lam < 1.",
+          "why": "Avoids the 0/0 singularity in Appendix A's formula for D_lambda at lambda = 1.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5: Converse lower-bound inequality",
+          "paper": "Eq. (9) in Results.tex:47-54 (with (1 - 2 lambda) sqrt(2 D''_lambda); Appendix.tex:147 mistypes this as (1-2)lambda).",
+          "lean": "Proves the exact Eq. (9) inequality with (1 - 2 * lam) * sqrt(2 * renyiD2).",
+          "why": "Exact match to Results.tex:47-54.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Applies to all randomized detectors with fpr <= epsilon whenever P_e and Q_e are mutually absolutely continuous (0 < r_e) with finite tilted log-likelihood variance and lam in [0,1).",
+      "default_assessments": {
+        "9c7762ad026a387c09e58cd09310fa764cfb7b0291531ad51c223180faa58110": {
+          "status": "justified",
+          "explanation": "Divisions are 1 / 2 (nonzero constant) and wMinus e / wPlus e (guarded by hwPlus_pos)."
+        },
+        "dbb58daf63b88149c247445513c82b26f819701ab23844ce1be3dd3fe1317a1d": {
+          "status": "justified",
+          "explanation": "Guarded by explicit hypothesis forall e x, 0 < prob.r e x."
+        },
+        "99824d53f160e9c63c0642763c020c7f618041472ab07372fd48dc20d6a0b29f": {
+          "status": "justified",
+          "explanation": "Guarded because renyiD2 is the variance of log(r e) under the probability measure tiltedMeasure, hence renyiD2 >= 0 and 2 * renyiD2 >= 0."
+        },
+        "4e5dbbb0605035863388c51dc41d2fc9b7f0ec99cea9fd5a07aceb8df6b75a46": {
+          "status": "justified",
+          "explanation": "Guarded by hr_nonneg (and here 0 < prob.r e x)."
+        },
+        "ddc8c128278d9d55824f5d04dc1cb714be44c51553bc74a5b630ba6da0297496": {
+          "status": "justified",
+          "explanation": "Guarded by IsDetector phi and hQ_prob."
+        },
+        "e5aa55398ff4c24dd24f479ec28d58003da87adfda4dacb521dec1c74920677d": {
+          "status": "justified",
+          "explanation": "Guarded by IsDetector phi and hP_prob."
+        },
+        "c98bf86765c82cdff6b936260b91253f58b4f17db37f619bb7ae9f6f90fd5416": {
+          "status": "justified",
+          "explanation": "Guarded because tiltedMeasure is a probability measure and (log r e)^2 is integrable, implying L^1 integrability of log r e."
+        },
+        "a70d93308e232e5391156f83e9a8f1feef52cf6c8d38516f4ef8dff92beb21e2": {
+          "status": "justified",
+          "explanation": "Guarded by forall e x, 0 < prob.r e x."
+        },
+        "b6db55ca7df9767b1d8ef5454e95e36ea7bed15f3a517e34411e2ccb83bee5a9": {
+          "status": "justified",
+          "explanation": "Directly guarded by explicit hypothesis Integrable (fun x => (log (prob.r e x))^2) (tiltedMeasure ...)."
+        },
+        "44ee54ecb9d961a874abc32759c1b9307fc1b6be178f2500507e5934b59a25c5": {
+          "status": "justified",
+          "explanation": "Guarded by forall e x, 0 < prob.r e x."
+        },
+        "59064034bac4dae63809ddfd19e6f66f007ff9fa33769763f31c7dc7c2eff3cd": {
+          "status": "justified",
+          "explanation": "Guarded by lam < 1, so lam - 1 != 0."
+        },
+        "04088e25a4e58729dc8373e7640165169f1cf1072ed9e9226548c72a74638c5c": {
+          "status": "justified",
+          "explanation": "Guarded because 0 < prob.r e x, 0 <= lam < 1, and hQ_prob imply 0 < renyiIntegral (lemma renyiIntegral_pos_of_pos)."
+        },
+        "f47963aad7fae05aa4e933f9a55c3da3a91878ed95da86b0a52a6b3f990190c5": {
+          "status": "justified",
+          "explanation": "Guarded by 0 <= (r e x)^lam <= 1 + r e x and integrability of r e under Q e."
+        },
+        "7a56d5a9ce6321a282207eff8844df16d366198dcb3834d307b3e6030db6c95b": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < r e x and 0 < renyiIntegral, so density is strictly positive."
+        },
+        "d4429c92516b93f43cc58746c26ab8bfc8cf2953d2014dd3cc10d856cbba1256": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < renyiIntegral (Q e) (r e) lam."
+        }
+      },
+      "advice": "Confirm the lambda in [0,1) restriction and explicit mutual-absolute-continuity / L^2 regularity hypotheses, and fix the (1-2)lambda typo in Appendix.tex:147.",
+      "suggested_feedback": "Confirm that Proposition 2 assumes mutual absolute continuity, finite tilted variance D''_lambda, and lambda in [0,1) (or continuous extension at lambda = 1)."
+    }
+  },
+  "RSSChi": {
+    "bindings": {
+      "paper": "a8fe4c0a372a92013b8df94dd369a5387ca93f6cfa40fd7dd18d4ffae358ecd2",
+      "statement": "7112516e8cffcdb4cd9f014aa6663448486f556bfaf49aab9b0c4b3f7725f5a6",
+      "expected": "Statements.RSSChi",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Lemma 2 (Appendix.tex:373-398) states that for a fixed n x p design matrix X with k-th row X_k^T and linear observations y_k = X_k^T alpha + w_k where w_k is zero-mean Gaussian noise with variance sigma^2, the OLS estimate alpha_hat = (X^T X)^{-1} X^T Y yields scaled residual sum of squares (1/sigma^2) sum_{k=1}^n (y_k - X_k^T alpha_hat)^2 ~ chi^2_{n-p}. Note: omits full column rank of X (and n >= p / n > p), omits independence of w_1,...,w_n, omits sigma^2 > 0, and drops transpose in X_k alpha_hat.",
+    "lean_reading": "Statements.RSSChi (lean/Statements/Claims.lean:61-70) proves that for any n, p : Nat, X : Matrix (Fin n) (Fin p) R, alpha : Fin p -> R, and sigma > 0 such that IsUnit (X^T * X).det (full column rank p, implicitly forcing p <= n): the pushforward of iidGaussian n sigma = N(0, sigma^2 I_n) under w |-> olsRSS X (X.mulVec alpha + w) / sigma^2 equals chiSquared (n - p) (law of sum of squares of n - p i.i.d. N(0,1) variables, Dirac at 0 when n = p). Uses standard classical axioms.",
+    "paper_refs": "manuscript/tex/Appendix.tex:371-398",
+    "lean_refs": "lean/Statements/Claims.lean:61-70 (Statements.RSSChi); lean/Statements/Basic.lean:81-92,98-104",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lemma 2 in Appendix.tex omits full column rank of X (invertibility of X^T X, forcing n >= p), independence of {w_k}, and sigma > 0; Lean makes all three explicit.",
+    "actor": "Author",
+    "next": "Author to confirm adding full column rank of X (hence n >= p, or n > p for non-degenerate chi^2), i.i.d. Gaussian noise, sigma > 0, and the X_k^T transpose fix in Appendix.tex:374-381.",
+    "analysis": {
+      "summary": "The checked Lean theorem proves the exact Cochran/OLS chi-squared residual distribution (C4) with explicit necessary hypotheses omitted from Appendix.tex: full column rank of X (IsUnit (X^T X).det, forcing p <= n), i.i.d. N(0, sigma^2) noise, and sigma > 0.",
+      "cases": [
+        {
+          "case": "C1-C3: Design matrix rank, noise independence, and sigma > 0",
+          "paper": "Appendix.tex:374-378 assumes fixed X_k and zero-mean variance-sigma^2 Gaussian w_k without stating full column rank of X (n >= p), independence of w_1,...,w_n, or sigma > 0.",
+          "lean": "Explicitly assumes 0 < sigma, IsUnit (X^T * X).det (forcing p <= n), and w ~ iidGaussian n sigma = N(0, sigma^2 I_n).",
+          "why": "Without full column rank (X^T X)^{-1} does not exist and the residual degrees of freedom are n - rank(X) != n - p; without independence of w_k the residual quadratic form need not be chi-squared.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C4: Scaled OLS RSS follows chi^2_{n-p}",
+          "paper": "(1/sigma^2) sum_{k=1}^n (y_k - X_k^T alpha_hat)^2 ~ chi^2_{n-p} (transpose omitted on line 380).",
+          "lean": "Pushforward of iidGaussian n sigma under w |-> olsRSS X (X.mulVec alpha + w) / sigma^2 equals chiSquared (n - p).",
+          "why": "Exact distributional equality matching Appendix.tex:397's definition of chi^2_{n-p} as the sum of n - p squared i.i.d. standard Gaussians (including degenerate chi^2_0 = delta_0 when n = p).",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Holds for all full-column-rank X in R^{n x p} (including p = 0 and n = p) and all sigma > 0.",
+      "default_assessments": {
+        "b25055927c7e61f61f9c3e00dfcd576878171953df6bf75af7e9a64fc2669070": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < sigma, so sigma^2 > 0."
+        },
+        "84f7ff0a29a01ac7ad428b2cf9230d90eb9d5969eff6335090f5eb2fba4a988f": {
+          "status": "justified",
+          "explanation": "Guarded by IsUnit (X^T * X).det, which forces rank(X^T X) = p <= n so n - p never underflows."
+        },
+        "48d131039faf0aa9dd4c0ff2d7b568a64ea8a6393c7ddeec13ab9079c3f43df2": {
+          "status": "justified",
+          "explanation": "Guarded by IsUnit (X^T * X).det."
+        },
+        "f1a084724451ca5ffc9aa9c8d693ad609120e1cbb534289f8960aab936f13f4d": {
+          "status": "justified",
+          "explanation": "Guarded by IsUnit (X^T * X).det, so Matrix.inv is a true inverse."
+        }
+      },
+      "advice": "Confirm the added rank/independence/positivity guards and apply the proposed edit to Appendix.tex:374-381.",
+      "suggested_feedback": "Confirm adding n > p (or n >= p), full column rank of X, independence of {w_k}, sigma > 0, and the X_k^T transpose fix to Lemma 2."
+    }
+  },
+  "chisquaredlemma": {
+    "bindings": {
+      "paper": "a92de10234b5b5e7494f82f73975d6b324364b3a8df849f88293c931aa504d02",
+      "statement": "d657721d74783b56877fd2952764f48fa43171550dbdcd6af6a0d6c7e9c5eac3",
+      "expected": "Statements.ChiSquaredLemma",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Lemma 1 (CUT.tex:68-74; Setup.tex:8-18; Appendix.tex:371-398) states that in a DAG linear Gaussian LSEM X_k = A X_k + W_k (W_k i.i.d. N(0, sigma^2 I_d)), for any n and vertex i with parent set Z(i) of size p = |Z(i)|, regressing X(i) on {Z_k(i)}_{k=1}^n by OLS produces residual sum of squares sigma_hat^{*2}_i such that, conditioned on {Z_k(i)}_{k=1}^n, sigma_hat^{*2}_i / sigma^2 ~ chi^2_{n-p}. Note: quantifies 'For any n' without requiring n >= p (or n > p), full column rank of Z(i), or sigma > 0.",
+    "lean_reading": "Statements.ChiSquaredLemma (lean/Statements/Claims.lean:72-88) proves that for any d, n : Nat, DAG matrix A (IsDAG A), vertex i, sigma > 0, and fixed realization wOther of the exogenous noises of all vertices v != i whose resulting n x |parents A i| parent observation matrix Z has full column rank (IsUnit (Z^T * Z).det, forcing |parents A i| <= n): the pushforward of iidGaussian n sigma (vertex i's noise W_i) under wi |-> olsRSS (parentSubMatrix) (X_i) / sigma^2 equals chiSquared (n - (parents A i).card). Uses standard classical axioms.",
+    "paper_refs": "manuscript/tex/CUT.tex:62-74; Setup.tex:8-18; Appendix.tex:371-398",
+    "lean_refs": "lean/Statements/Claims.lean:72-88 (Statements.ChiSquaredLemma); lean/Statements/Basic.lean:81-92,98-115,122-138",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lemma 1 says 'For any n' without requiring n >= |Z(i)|, full column rank of the parent matrix Z(i), or sigma > 0; Lean adds these explicit guards and expresses conditioning via fixing non-i noises wOther (which determines Z(i) in a DAG).",
+    "actor": "Author",
+    "next": "Author to confirm the sample-size/full-rank/sigma > 0 hypotheses (which hold a.s. when n >= |Z(i)|, as proved in Proofs/SatisfyConstraint.lean) and apply the edit to CUT.tex:69.",
+    "analysis": {
+      "summary": "The checked Lean theorem derives Lemma 1 directly from Lemma 2 (RSSChi) by proving that DAG acyclicity makes Z(i) independent of W_i and yields X_i = Z(i) alpha_i + W_i, while adding the missing full-column-rank (hence n >= p) and sigma > 0 guards.",
+      "cases": [
+        {
+          "case": "C1-C4: DAG LSEM, sample size, and full-column-rank guards",
+          "paper": "CUT.tex:69 quantifies 'For any n and i in V' without requiring n >= p, full column rank of Z(i), or sigma > 0 (and Setup.tex:8 assumes Z(i) nonempty).",
+          "lean": "Explicitly requires IsDAG A, 0 < sigma, and IsUnit (Z^T * Z).det (which implies p <= n); also covers p = 0 cleanly.",
+          "why": "OLS (Z^T Z)^{-1} and chi^2_{n-p} are undefined for n < p or rank-deficient Z; note Proofs/SatisfyConstraint.lean separately proves IsUnit (Z^T * Z).det holds almost surely whenever p <= n.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5: Conditioning representation",
+          "paper": "States that conditioned on parent observations {Z_k(i)}_{k=1}^n, sigma_hat^{*2}_i / sigma^2 ~ chi^2_{n-p}.",
+          "lean": "Fixes an arbitrary realization wOther of all non-i noises (which determines {Z_k(i)}_{k=1}^n without depending on W_i) and proves the law over W_i ~ N(0, sigma^2 I_n) is chiSquared (n - p).",
+          "why": "Because W_i is independent of wOther and Z(i) is a measurable function of wOther (specifically of ancestors of i), a constant conditional law given wOther implies the exact same conditional law given Z(i) (and unconditionally).",
+          "kind": "other form"
+        }
+      ],
+      "scope": "Holds for every DAG A, vertex i, sigma > 0, and every full-column-rank realization of the parent design matrix (which occurs a.s. whenever |parents A i| <= n).",
+      "default_assessments": {
+        "8162e8cc6d617a9351f2f385c440c88b8cbc426ff61e0b5803a4c66671876470": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < sigma."
+        },
+        "75dcc36009ca33fe6739a01ce14a169157d9c50f8e528d6cca1b1fc9dac5673a": {
+          "status": "justified",
+          "explanation": "Guarded by IsUnit (Z^T * Z).det, which forces (parents A i).card <= n."
+        },
+        "a6f09b2c8d111413d3b9599c90720a32e3123d16b3fb521b05fb74b3e75ab41d": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A, which proves det(1 - A) = 1 is a unit (Routine.dag_one_sub_isUnit_det)."
+        },
+        "524c63bf338ddf968c555106e849c0b5f717db9f459370dd24ac50799245ecf6": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A (det(1 - A) = 1), so Matrix.inv never hits the singular default 0."
+        },
+        "48d131039faf0aa9dd4c0ff2d7b568a64ea8a6393c7ddeec13ab9079c3f43df2": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A (parent submatrix equals Z independent of wi) and IsUnit (Z^T * Z).det."
+        },
+        "f1a084724451ca5ffc9aa9c8d693ad609120e1cbb534289f8960aab936f13f4d": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A and IsUnit (Z^T * Z).det."
+        }
+      },
+      "advice": "Confirm adding the sample-size and full-column-rank guards to Lemma 1 (CUT.tex:69).",
+      "suggested_feedback": "Confirm that Lemma 1 requires n > |Z(i)| (or n >= |Z(i)| with full-column-rank parent design matrix, which holds almost surely under the Gaussian LSEM) and sigma^2 > 0."
+    }
+  },
+  "satisfyconstraint": {
+    "bindings": {
+      "paper": "3d54c75310d47b19bc607fda4a1f9c615b43e95d3a87362556f3483e6be772f1",
+      "statement": "769b0fc865df57b9dbc65a67b79920fdc1682615d588d9b14ab774ac375bd672",
+      "expected": "Statements.SatisfyConstraint",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4385d938806a8b27c2283f6b0da917ae350536b4447b069f3afbdc09e39b057c"
+    },
+    "paper_reading": "Theorem 2 (CUT.tex:76-78,95-135; Algorithm 1 CUT.tex:1-31; Appendix.tex:197-369) states that under a linear additive Gaussian LSEM with prior A ~ pi_A, for any number of samples n and any false positive tolerance epsilon, the false positive rate epsilon^+_1 of epsilon-CUT satisfies epsilon^+_1 <= epsilon. Critical audit findings: (1) The proof in CUT.tex:100-124 and Appendix.tex:205-360 conditions on X^{\\ i,j} (all nodes except i and j) and invokes Lemma RSSChi, which FAILS whenever i or j has descendants in V \\ {i,j} (repaired by taking the union bound unconditionally under P_A first, then conditioning node i only on Z(i) and node j only on Z(j)); (2) 'for any number of samples n' omits n >= max_v |Z(v)| (or n > d - 2 for Algorithm 1); (3) Algorithm 1 has an OLS transpose typo (Z_hat Z_hat^T)^{-1} on CUT.tex:11 and omits self-exclusion i notin Z_hat(i), j notin Z_hat(j) on CUT.tex:7.",
+    "lean_reading": "Statements.SatisfyConstraint (lean/Statements/Claims.lean:90-123) proves that for any d, n : Nat, sigma > 0, 0 < epsilon <= 1, and threshold function tau satisfying ecutThresholdSpec n sigma epsilon tau (for all p, q <= n): (1) for every DAG A and pair i != j with A i j = 0, A j i = 0, |parents A i| <= n, and |parents A j| <= n, the per-edge false-positive probability under lsemNoiseMeasure d n sigma satisfies P_A(ecutDeclaresEdge tau (lsemObs A w) i j) <= epsilon; (2) for any probability measure pi over DAGs A(theta) with |parents (A theta) v| <= n (with measurable non-adjacency events, integrable per-DAG false-positive probabilities, and positive expected absent-edge count den > 0), the aggregated false-positive rate num / den <= epsilon. Inside ecutDeclaresEdge, candidate sets exclude both i and j, and olsHat uses Matrix.inv (which defaults to 0 on rank-deficient non-parent subsets). Uses standard classical axioms.",
+    "paper_refs": "manuscript/tex/CUT.tex:1-31,76-93,95-135; Setup.tex:8-58; Appendix.tex:197-369",
+    "lean_refs": "lean/Statements/Claims.lean:90-123 (Statements.SatisfyConstraint); lean/Statements/Basic.lean:81-132,140-155",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Theorem 2's manuscript proof fails when i or j has descendants because it conditions on X^{\\ i,j} (Lean uses a repaired unconditional union bound + separate parent conditioning). Lean also adds missing guards (|parents A v| <= n, sigma > 0, 0 < epsilon <= 1, positive expected absent-edge count, existence of threshold tau satisfying ecutThresholdSpec) and corrects Algorithm 1's OLS transpose and self-exclusion.",
+    "actor": "Author",
+    "next": "Author to review and apply the proposed manuscript repairs (Appendix.tex:336, CUT.tex:7,11,77,126) and confirm the sample-size guard and threshold assumption.",
+    "analysis": {
+      "summary": "The checked Lean theorem proves both the fixed-DAG non-Bayesian bound P_A(chi_hat_{i,j}=1) <= epsilon (matching CUT.tex:127-131 without the false X^{\\ i,j}-conditional claim on CUT.tex:126) and the Bayesian aggregated false-positive rate bound epsilon^+_1 <= epsilon (C4) via a repaired proof that avoids conditioning on descendants, while making missing sample-size, positivity, and Algorithm 1 specification guards explicit.",
+      "cases": [
+        {
+          "case": "C1-C2: Sample-size, variance, tolerance, and prior regularity guards",
+          "paper": "CUT.tex:77 claims 'for any number of samples n and any given false positive tolerance epsilon' without requiring n >= |Z(v)|, sigma > 0, epsilon in (0,1], or nonzero expected absent-edge count.",
+          "lean": "Explicitly requires 0 < sigma, 0 < epsilon <= 1, (parents A v).card <= n, measurability/integrability over the DAG prior pi, and 0 < den.",
+          "why": "Without |parents A v| <= n the OLS Gram matrix is singular and n - p is negative; without 0 < den the ratio epsilon^+ in Eq. (3) divides by zero.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3: Algorithm 1 specification (OLS formula, self-exclusion, threshold tau)",
+          "paper": "CUT.tex:7 omits i notin Z_hat(i) and j notin Z_hat(j) (unlike CUT.tex:135), CUT.tex:11 writes (Z_hat Z_hat^T)^{-1}, and Step 1(c) asserts tau exists for every candidate subset pair.",
+          "lean": "ecutDeclaresEdge enforces i,j notin Si, Sj and uses the corrected (Z^T Z)^{-1} OLS formula, while taking tau satisfying ecutThresholdSpec n sigma epsilon tau as a hypothesis.",
+          "why": "Fixes the two concrete typos in Algorithm 1 and separates threshold existence (elementary IVT for n - p, n - q >= 1) from the false-positive bound.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C4: Per-DAG and aggregated false-positive rate bound epsilon^+_1 <= epsilon",
+          "paper": "Theorem 2 asserts epsilon^+_1 <= epsilon (and CUT.tex:127-131 notes P_A(chi_hat_{i,j}=1) <= epsilon), though the manuscript proof is flawed when i or j has descendants.",
+          "lean": "Proves both P_A(ecutDeclaresEdge) <= epsilon (Part 1) and aggregated num / den <= epsilon (Part 2) unconditionally via the repaired union-bound-before-conditioning proof.",
+          "why": "Exact match to Theorem 2's conclusion (plus the valid unconditional non-Bayesian corollary), with a machine-checked repaired proof.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Applies to every DAG LSEM with sigma > 0, 0 < epsilon <= 1, threshold tau satisfying Algorithm 1 Step 1(c) for p, q <= n, and true parent counts <= n (holding simultaneously for all DAGs on d vertices whenever n >= d - 2).",
+      "default_assessments": {
+        "4e5b85b245e4be60cc19107559211c44a4207f481bc94a08314fd0bcdcc8e2e6": {
+          "status": "justified",
+          "explanation": "Both lsemNoiseMeasure d n sigma and pi are probability measures, so every set measure is <= 1 < top."
+        },
+        "a9de912a9d2a8e2233552fa1ec246cbb09d11792d704ce376d6ecae421d90f8e": {
+          "status": "justified",
+          "explanation": "Guarded by explicit hypothesis 0 < den in Part (2)."
+        },
+        "cc70caec704fe6ff53b8762def1ced8221fa3eef55bb267e58e2591b03176113": {
+          "status": "justified",
+          "explanation": "Guarded by explicit Integrable hypothesis on the restricted prior measure in Part (2)."
+        },
+        "a7bb71d4b3ec2a633ffcc2eb14007a0036217fd0b9557bfcf8389d5e261bdfeb": {
+          "status": "justified",
+          "explanation": "chiSquared k is a probability measure, so chiSquared k (Set.Iic x) <= 1 < top."
+        },
+        "dc1a7eb0fe7b4b6f9ed5c32443f7ca77dab6bebd40eccda1154a3ccc7b134a54": {
+          "status": "justified",
+          "explanation": "Guarded by 0 < sigma, so 2 * sigma^2 > 0."
+        },
+        "eaa246e769b7fe8c6459b85d989a0bac1602ad25249988b9517b52dfed4d5a93": {
+          "status": "justified",
+          "explanation": "Guarded by p <= n and q <= n in ecutThresholdSpec."
+        },
+        "a6f09b2c8d111413d3b9599c90720a32e3123d16b3fb521b05fb74b3e75ab41d": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A / IsDAG (A theta), which guarantees det(1 - A) = 1 is a unit."
+        },
+        "524c63bf338ddf968c555106e849c0b5f717db9f459370dd24ac50799245ecf6": {
+          "status": "justified",
+          "explanation": "Guarded by IsDAG A / IsDAG (A theta), so (1 - A)^{-1} never falls back to 0."
+        },
+        "48d131039faf0aa9dd4c0ff2d7b568a64ea8a6393c7ddeec13ab9079c3f43df2": {
+          "status": "needs attention",
+          "explanation": "At the true parent sets Si = parents A i, Sj = parents A j (size <= n), (Z^T Z) is proved invertible a.s. (dag_parent_full_rank_ae); however, for arbitrary candidate subsets Si, Sj with |Si| > n (when d - 2 > n) inside ecutDeclaresEdge, olsHat invokes Inv.inv on a singular matrix (defaulting to 0). Restricting Algorithm 1 to subsets of size <= n (or requiring n >= d - 2) eliminates this default."
+        },
+        "f1a084724451ca5ffc9aa9c8d693ad609120e1cbb534289f8960aab936f13f4d": {
+          "status": "needs attention",
+          "explanation": "Same as Inv.inv above: guarded a.s. at the true parent sets (which suffice for the false-positive upper bound), but Matrix.inv defaults to 0 on candidate subsets of size > n when d - 2 > n. Adding n >= d - 2 (or restricting candidate subsets to |S| <= n) resolves this."
+        }
+      },
+      "advice": "Adopt the repaired unconditional union-bound proof (Appendix.tex:336, CUT.tex:126), add the sample-size guard n > d - 2 (or n >= max_v |Z(v)|) to Theorem 2 (CUT.tex:77), and fix Algorithm 1's OLS transpose and self-exclusion (CUT.tex:7,11).",
+      "suggested_feedback": "Confirm adopting the repaired proof of Theorem 2 (unconditional union bound before separate parent conditioning) and adding n > d - 2 (plus sigma^2 > 0 and Algorithm 1 self-exclusion / OLS transpose fixes)."
+    }
+  }
+}
