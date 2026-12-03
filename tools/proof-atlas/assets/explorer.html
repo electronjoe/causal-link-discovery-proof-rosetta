@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="__BASE__"><title>Proof Atlas · __TITLE__</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explorer.css"><link rel="stylesheet" href="graph.css"><link rel="stylesheet" href="katex/katex.min.css"></head>
+<body class="atlas" data-entry="__ENTRY__">
+__MAST__
+<main id="folio-home" __HOME_HIDDEN__>
+<header class="paper"><h1>__SHORT_TITLE__</h1><p>__BYLINE__</p></header>
+__FEATURE__
+<aside class="badge-note" aria-labelledby="badge-note-title"><h2 id="badge-note-title">What the badges mean</h2>
+<p><strong>Lean checked</strong> means Lean accepted a proof of the formal statement shown in the Lean view, using only Lean&rsquo;s standard axioms. <strong>Machine verified on GitHub</strong> means a separate GitHub run repeated that check at the published commit. <strong>Author reviewed</strong> means a named person compared that formal statement with the paper and accepted it.</p>
+<p>Neither Lean badge says the formal statement is the paper&rsquo;s theorem. To judge that, read the Lean view beside the Paper view. The Plain English and Lamport proof views are explanations, not machine-checked, and Lean&rsquo;s proof may take a different route from the paper&rsquo;s. The checks catch mistakes, not proof files written to fool them. For proofs you do not trust, use a dedicated checker such as Comparator.</p></aside>
+<div class="rulehead"><h2>Contents</h2><span>__COUNT__ claims in manuscript order</span></div>
+<ol class="contents">__CONTENTS__</ol>
+</main>
+<div class="running" __READER_HIDDEN__>__SHORT_TITLE__ &middot; __BYLINE__</div>
+<main class="workspace" __READER_HIDDEN__><aside><label for="search">Find a claim</label><input id="search" type="search" placeholder="Search by title or number"><div id="claim-list"></div></aside><article id="content" aria-live="polite"></article></main>
+<script id="atlas-data" type="application/json">__DATA__</script><script src="katex/katex.min.js"></script><script src="dagre/dagre.min.js"></script><script src="graph.js"></script><script src="explorer.js"></script><script src="artifact.js" defer></script><script src="live.js" data-revision="__REVISION__" defer></script></body></html>

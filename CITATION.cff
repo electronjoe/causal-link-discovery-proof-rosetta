@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Proof Atlas for Causal Link Discovery with Unequal Edge Error Tolerance"
+message: "If you use this Lean 4 formalization and Proof Atlas, please cite both this repository and the underlying manuscript."
+type: software
+license: MIT
+repository-code: "https://github.com/electronjoe/causal_link_discovery_proof_atlas"
+url: "https://electronjoe.github.io/causal_link_discovery_proof_atlas/"
+authors:
+  - alias: electronjoe
+preferred-citation:
+  type: article
+  title: "Causal Link Discovery with Unequal Edge Error Tolerance"
+  authors:
+    - family-names: Shaska
+      given-names: Joni
+    - family-names: Mitra
+      given-names: Urbashi
+  year: 2025
+  identifiers:
+    - type: other
+      value: "arXiv:2507.21570v1"
+  url: "https://arxiv.org/abs/2507.21570v1"
