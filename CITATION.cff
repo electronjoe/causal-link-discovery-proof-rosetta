@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: "Proof Atlas for Causal Link Discovery with Unequal Edge Error Tolerance"
-message: "If you use this Lean 4 formalization and Proof Atlas, please cite both this repository and the underlying manuscript."
+title: "Proof Rosetta for Causal Link Discovery with Unequal Edge Error Tolerance"
+message: "If you use this Lean 4 formalization and Proof Rosetta, please cite both this repository and the underlying manuscript."
 type: software
 license: MIT
-repository-code: "https://github.com/electronjoe/causal_link_discovery_proof_atlas"
-url: "https://electronjoe.github.io/causal_link_discovery_proof_atlas/"
+repository-code: "https://github.com/electronjoe/causal-link-discovery-proof-rosetta"
+url: "https://electronjoe.github.io/causal-link-discovery-proof-rosetta/"
 authors:
   - alias: electronjoe
 preferred-citation:

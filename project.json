@@ -86,9 +86,9 @@
   ],
   "hosting": {
     "decision": "github",
-    "repository": "https://github.com/electronjoe/causal_link_discovery_proof_atlas",
+    "repository": "https://github.com/electronjoe/causal-link-discovery-proof-rosetta",
     "visibility": "public",
-    "site": "https://electronjoe.github.io/causal_link_discovery_proof_atlas/",
+    "site": "https://electronjoe.github.io/causal-link-discovery-proof-rosetta/",
     "lean_ci": "enabled",
     "lean_ci_level": "paranoid"
   },

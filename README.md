@@ -1,14 +1,14 @@
-# Proof Atlas: Causal Link Discovery with Unequal Edge Error Tolerance
+# Proof Rosetta: Causal Link Discovery with Unequal Edge Error Tolerance
 
-[![Verify Lean claims (Paranoid CI)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal_link_discovery_proof_atlas/actions/workflows/pages.yml)
+[![Verify Lean claims (Paranoid CI)](https://github.com/electronjoe/causal-link-discovery-proof-rosetta/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal-link-discovery-proof-rosetta/actions/workflows/verify-lean.yml)
+[![Publish Proof Rosetta](https://github.com/electronjoe/causal-link-discovery-proof-rosetta/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal-link-discovery-proof-rosetta/actions/workflows/pages.yml)
 
-Interactive Proof Atlas & Lean 4 formalization for:
+Interactive Proof Rosetta & Lean 4 formalization for:
 
 > **Causal Link Discovery with Unequal Edge Error Tolerance**
 > Joni Shaska and Urbashi Mitra (July 2025; *IEEE Trans. Signal Processing*, [`arXiv:2507.21570v1`](https://arxiv.org/abs/2507.21570v1))
 
-- **Live Proof Atlas Explorer & Dashboard:** https://electronjoe.github.io/causal_link_discovery_proof_atlas/
+- **Live Proof Rosetta Explorer & Dashboard:** https://electronjoe.github.io/causal-link-discovery-proof-rosetta/
 - **Lean CI Verification Tier:** `paranoid` (network-isolated offline `verify_ci.py --offline`, hash-locked `Challenge.lean` / `Solution.lean`, independent kernel replay via `leanchecker --fresh` / `Comparator`)
 - **Resolution Profile:** `quick` (fast hands-off pass: all 6 claims unconditionally proved in Lean 4 with zero `sorry` and standard classical axioms; unattended readings, missing hypothesis witnesses, and manuscript discrepancies explicitly badged for author review)
 
@@ -30,7 +30,7 @@ Interactive Proof Atlas & Lean 4 formalization for:
 
 ## Documented Manuscript Discrepancies & Proposed Edits
 
-All 15 verified discrepancies against the bound `arXiv:2507.21570v1` TeX sources are recorded in [`manuscript-edits.json`](manuscript-edits.json) (visible under **Manuscript edits** in the live Proof Atlas):
+All 15 verified discrepancies against the bound `arXiv:2507.21570v1` TeX sources are recorded in [`manuscript-edits.json`](manuscript-edits.json) (visible under **Manuscript edits** in the live Proof Rosetta):
 
 1. **Theorem 2 (`satisfyconstraint`) — Conditioning on $\boldsymbol{X}^{\setminus i,j}$ breaks Lemma `RSSChi` when $i$ or $j$ has descendants** (`Appendix.tex:336`, `CUT.tex:126`): Conditioning on all vertices outside $\{i,j\}$ conditions on descendants of $i$ or $j$, leaking information about the exogenous noise $W(i)$ or $W(j)$ and destroying the $\chi^2_{n-p}$ distribution. Lean proves Theorem 2 via the repaired argument: take the event inclusion and union bound unconditionally under $\mathbb{P}_{\boldsymbol{A}}$ first, then apply Lemma 1 separately to vertex $i$ (conditioned only on $\mathcal{Z}(i)$) and vertex $j$ (conditioned only on $\mathcal{Z}(j)$).
 2. **Theorem 2 & Lemmas 1–2 — Missing sample-size ($n > p$ / $n \ge |\mathcal{Z}(i)|$), full-column-rank, independence, and $\sigma^2 > 0$ guards** (`CUT.tex:69,77`, `Appendix.tex:374-381`): Neither Theorem 2 (*"for any number of samples $n$"*) nor Lemmas 1–2 require $n \ge p$ or full column rank of $\boldsymbol{X}$ (needed for $(\boldsymbol{X}^\top \boldsymbol{X})^{-1}$ and $\chi^2_{n-p}$); Lemma 2 also omits independence of $\{w_k\}$ and $\sigma^2 > 0$, and drops a transpose in $X_k \hat{\alpha}$. Lean proves almost-sure full column rank of the parent design matrix under the Gaussian LSEM via multivariate polynomial zero sets whenever $|\mathcal{Z}(i)| \le n$.
@@ -49,7 +49,7 @@ lake build Statements Routine Proofs Assembly Challenge Solution
 # 2. Run built-in kernel replay checker on Solution
 lake env leanchecker --fresh Solution
 
-# 3. Verify hash-locked Challenge/Solution harness and rebuild static Proof Atlas
+# 3. Verify hash-locked Challenge/Solution harness and rebuild static Proof Rosetta
 cd ..
 python3 tools/proof-atlas/scripts/atlas.py challenge . --check
 python3 tools/proof-atlas/scripts/atlas.py build .
@@ -68,8 +68,8 @@ python3 tools/proof-atlas/scripts/atlas.py manifest .
 
 ## AI-Use & Model Provenance Disclosure
 
-This Proof Atlas, Lean 4 formalization, blind correspondence records, and manuscript audit were generated and verified using **Gemini 4 Neon (High)** operating with the Proof Atlas agentic workflow (`build-proof-atlas` v0.12.0). All formal proofs are independently checked by the Lean 4 kernel (`v4.33.1`) and replayed in network-isolated GitHub Actions `paranoid` CI; plain-English summaries, proof sketches, and correspondence analyses are AI-authored explanations outside Lean's kernel and await human author review.
+This Proof Rosetta, Lean 4 formalization, blind correspondence records, and manuscript audit were generated and verified using **Gemini 4 Neon (High)** operating with the Proof Rosetta agentic workflow (`build-proof-atlas` v0.12.0). All formal proofs are independently checked by the Lean 4 kernel (`v4.33.1`) and replayed in network-isolated GitHub Actions `paranoid` CI; plain-English summaries, proof sketches, and correspondence analyses are AI-authored explanations outside Lean's kernel and await human author review.
 
 ## License
 
-Code, Lean formalization, and Proof Atlas metadata are released under the [MIT License](LICENSE). The bundled manuscript (`manuscript/`) remains the copyright of its original authors (Joni Shaska and Urbashi Mitra) under the arXiv license.
+Code, Lean formalization, and Proof Rosetta metadata are released under the [MIT License](LICENSE). The bundled manuscript (`manuscript/`) remains the copyright of its original authors (Joni Shaska and Urbashi Mitra) under the arXiv license.
